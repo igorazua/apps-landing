@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Igor · Lo que he construido</title>
+  <meta name="description" content="Brutox, Oracool, Block Out, Biblioteca y Juegos de viaje: las apps que he creado, de la idea a la tienda.">
+  <meta name="theme-color" content="#fff4df">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Igor · Lo que he construido">
+  <meta property="og:description" content="Las apps que he creado, de la idea a la tienda.">
+  <meta property="og:image" content="assets/mascots/jirafa-mesa.webp">
+  <link rel="icon" href="assets/oracool-icon.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#proyectos" data-i18n="nav_projects"></a>
+
+  <header class="top">
+    <div class="wrap top__in">
+      <a class="brand" href="#inicio">
+        <span class="brand__faces" aria-hidden="true">
+          <img src="assets/oracool-icon.webp" alt="" width="34" height="34">
+          <img src="assets/brutox-icon.webp" alt="" width="34" height="34">
+        </span>
+        <span class="brand__txt"><strong>igorazua</strong><small data-i18n="brand_sub"></small></span>
+      </a>
+      <nav class="nav" data-i18n-aria-label="nav_label">
+        <a href="#proyectos" data-i18n="nav_projects"></a>
+        <a href="#contacto" class="nav__cta" data-i18n="nav_contact"></a>
+      </nav>
+      <div class="lang" role="group" data-i18n-aria-label="lang_label">
+        <button type="button" class="lang__btn" data-lang="es" data-i18n-aria-label="lang_es"><img src="assets/spain.png" alt="" width="26" height="26"></button>
+        <button type="button" class="lang__btn" data-lang="en" data-i18n-aria-label="lang_en"><img src="assets/uk.png" alt="" width="26" height="26"></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero wrap">
+      <div class="hero__text">
+        <p class="eyebrow" data-i18n="hero_eyebrow"></p>
+        <h1 class="hero__title" data-i18n="hero_title"></h1>
+        <p class="hero__lead" data-i18n="hero_lead"></p>
+        <div class="hero__ctas">
+          <a class="btn btn--ink" href="#proyectos" data-i18n="hero_cta"></a>
+        </div>
+      </div>
+      <div class="hero__scene">
+        <div class="hero__sun" aria-hidden="true"></div>
+        <button type="button" class="mascot mascot--jirafa" data-quips="quips_jirafa" data-bubble="b-hero">
+          <img src="assets/mascots/jirafa-mesa.webp" width="720" height="566" data-i18n-alt="alt_hero_jirafa" alt="">
+        </button>
+        <p class="bubble bubble--hero" id="b-hero" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="index wrap" id="proyectos" aria-labelledby="proj-t">
+      <div class="section-head reveal">
+        <h2 id="proj-t" data-i18n="projects_title"></h2>
+        <p data-i18n="projects_lead"></p>
+      </div>
+      <ul class="index__grid">
+        <li class="reveal"><a class="tile sticker t-brutox" href="#brutox">
+          <span class="appicon appicon--sm"><img src="assets/brutox-icon.webp" width="72" height="72" data-i18n-alt="alt_brutox" alt=""></span>
+          <span class="tile__name" data-i18n="name_brutox"></span>
+          <span class="pill" data-i18n="b_pill"></span>
+        </a></li>
+        <li class="reveal"><a class="tile sticker t-oracool" href="#oracool">
+          <span class="appicon appicon--sm"><img src="assets/oracool-icon.webp" width="72" height="72" data-i18n-alt="alt_oracool" alt=""></span>
+          <span class="tile__name" data-i18n="name_oracool"></span>
+          <span class="pill" data-i18n="o_pill"></span>
+        </a></li>
+        <li class="reveal"><a class="tile sticker t-blockout" href="#blockout">
+          <span class="appicon appicon--sm"><img src="assets/blockout-icon.webp" width="72" height="72" data-i18n-alt="alt_blockout" alt=""></span>
+          <span class="tile__name" data-i18n="name_blockout"></span>
+          <span class="pill" data-i18n="k_pill"></span>
+        </a></li>
+        <li class="reveal"><a class="tile sticker t-biblioteca" href="#biblioteca">
+          <span class="appicon appicon--sm"><img src="assets/biblioteca.svg" width="72" height="72" data-i18n-alt="alt_biblioteca" alt=""></span>
+          <span class="tile__name" data-i18n="name_biblioteca"></span>
+          <span class="pill" data-i18n="l_pill"></span>
+        </a></li>
+        <li class="reveal"><a class="tile sticker t-juegos" href="#juegos">
+          <span class="appicon appicon--sm"><img src="assets/juegos.svg" width="72" height="72" data-i18n-alt="alt_juegos" alt=""></span>
+          <span class="tile__name" data-i18n="name_juegos"></span>
+          <span class="pill" data-i18n="g_pill"></span>
+        </a></li>
+      </ul>
+    </section>
+
+    <section class="project p-brutox wrap" id="brutox" aria-labelledby="brutox-t">
+      <article class="project__card sticker reveal">
+        <div class="project__body">
+          <div class="project__text">
+            <header class="project__head">
+              <span class="appicon"><img src="assets/brutox-icon.webp" width="88" height="88" data-i18n-alt="alt_brutox" alt="" loading="lazy"></span>
+              <div>
+                <span class="pill" data-i18n="b_pill"></span>
+                <h2 id="brutox-t" data-i18n="name_brutox"></h2>
+              </div>
+            </header>
+            <p class="project__hook" data-i18n="b_hook"></p>
+            <p class="project__story" data-i18n="b_story"></p>
+            <div class="badges">
+              <a class="badge" href="https://apps.apple.com/us/app/brutox-sarcastic-motivation/id6759983138" target="_blank" rel="noopener"><img src="assets/badge-appstore.webp" width="405" height="120" data-i18n-alt="alt_badge_appstore" alt=""></a>
+              <a class="badge" href="https://play.google.com/store/apps/details?id=com.brutox.app" target="_blank" rel="noopener"><img src="assets/badge-play.webp" width="404" height="120" data-i18n-alt="alt_badge_play" alt=""></a>
+              <a class="badge badge--web" href="https://brutox.canteraslife.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span data-i18n="link_landing"></span></a>
+            </div>
+          </div>
+          <div class="deck deck--store" role="group" data-i18n-aria-label="gallery_label">
+            <div class="deck__stage" style="--ratio:480/1039">
+                <img class="deck__card" src="assets/shots/brutox-es-1.webp" data-src-es="assets/shots/brutox-es-1.webp" data-src-en="assets/shots/brutox-en-1.webp" width="480" height="1039" data-i18n-alt="alt_b_shot1" alt="" loading="lazy" draggable="false">
+                <img class="deck__card" src="assets/shots/brutox-es-2.webp" data-src-es="assets/shots/brutox-es-2.webp" data-src-en="assets/shots/brutox-en-2.webp" width="480" height="1039" data-i18n-alt="alt_b_shot2" alt="" loading="lazy" draggable="false">
+                <img class="deck__card" src="assets/shots/brutox-es-3.webp" data-src-es="assets/shots/brutox-es-3.webp" data-src-en="assets/shots/brutox-en-3.webp" width="480" height="1039" data-i18n-alt="alt_b_shot3" alt="" loading="lazy" draggable="false">
+                <img class="deck__card" src="assets/shots/brutox-es-4.webp" data-src-es="assets/shots/brutox-es-4.webp" data-src-en="assets/shots/brutox-en-4.webp" width="480" height="1039" data-i18n-alt="alt_b_shot4" alt="" loading="lazy" draggable="false">
+                <img class="deck__card" src="assets/shots/brutox-es-5.webp" data-src-es="assets/shots/brutox-es-5.webp" data-src-en="assets/shots/brutox-en-5.webp" width="480" height="1039" data-i18n-alt="alt_b_shot5" alt="" loading="lazy" draggable="false">
+                <img class="deck__card" src="assets/shots/brutox-es-6.webp" data-src-es="assets/shots/brutox-es-6.webp" data-src-en="assets/shots/brutox-en-6.webp" width="480" height="1039" data-i18n-alt="alt_b_shot6" alt="" loading="lazy" draggable="false">
+            </div>
+            <button type="button" class="deck__arrow deck__arrow--prev" data-i18n-aria-label="gallery_prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button type="button" class="deck__arrow deck__arrow--next" data-i18n-aria-label="gallery_next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            <div class="deck__dots"><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot"></button><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot"></button><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot"></button><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot"></button><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot"></button><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot"></button></div>
+          </div>
+        </div>
+        <button type="button" class="cameo" data-quips="quips_brutox" data-bubble="b-brutox">
+          <img src="assets/mascots/mono-boxeo.webp" width="420" height="507" data-i18n-alt="alt_b_cameo" alt="" loading="lazy">
+        </button>
+        <p class="bubble bubble--cameo" id="b-brutox" aria-live="polite"></p>
+      </article>
+    </section>
+
+    <section class="project p-oracool wrap" id="oracool" aria-labelledby="oracool-t">
+      <article class="project__card sticker reveal">
+        <div class="project__body">
+          <div class="project__text">
+            <header class="project__head">
+              <span class="appicon"><img src="assets/oracool-icon.webp" width="88" height="88" data-i18n-alt="alt_oracool" alt="" loading="lazy"></span>
+              <div>
+                <span class="pill" data-i18n="o_pill"></span>
+                <h2 id="oracool-t" data-i18n="name_oracool"></h2>
+              </div>
+            </header>
+            <p class="project__hook" data-i18n="o_hook"></p>
+            <p class="project__story" data-i18n="o_story"></p>
+            <div class="badges">
+              <a class="badge" href="https://apps.apple.com/es/app/oracool/id6756481577" target="_blank" rel="noopener"><img src="assets/badge-appstore.webp" width="405" height="120" data-i18n-alt="alt_badge_appstore" alt=""></a>
+              <a class="badge" href="https://play.google.com/store/apps/details?id=com.oracool.app" target="_blank" rel="noopener"><img src="assets/badge-play.webp" width="404" height="120" data-i18n-alt="alt_badge_play" alt=""></a>
+              <a class="badge badge--web" href="https://oracool.canteraslife.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span data-i18n="link_landing"></span></a>
+            </div>
+          </div>
+          <div class="deck deck--store" role="group" data-i18n-aria-label="gallery_label">
+            <div class="deck__stage" style="--ratio:480/1039">
+                <img class="deck__card" src="assets/shots/oracool-1.webp" width="480" height="1039" data-i18n-alt="alt_o_shot1" alt="" loading="lazy" draggable="false">
+                <img class="deck__card" src="assets/shots/oracool-2.webp" width="480" height="1039" data-i18n-alt="alt_o_shot2" alt="" loading="lazy" draggable="false">
+                <img class="deck__card" src="assets/shots/oracool-3.webp" width="480" height="1039" data-i18n-alt="alt_o_shot3" alt="" loading="lazy" draggable="false">
+                <img class="deck__card" src="assets/shots/oracool-4.webp" width="480" height="1039" data-i18n-alt="alt_o_shot4" alt="" loading="lazy" draggable="false">
+                <img class="deck__card" src="assets/shots/oracool-5.webp" width="480" height="1039" data-i18n-alt="alt_o_shot5" alt="" loading="lazy" draggable="false">
+                <img class="deck__card" src="assets/shots/oracool-6.webp" width="480" height="1039" data-i18n-alt="alt_o_shot6" alt="" loading="lazy" draggable="false">
+            </div>
+            <button type="button" class="deck__arrow deck__arrow--prev" data-i18n-aria-label="gallery_prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button type="button" class="deck__arrow deck__arrow--next" data-i18n-aria-label="gallery_next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            <div class="deck__dots"><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot"></button><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot"></button><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot"></button><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot"></button><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot"></button><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot"></button></div>
+          </div>
+        </div>
+        <button type="button" class="cameo" data-quips="quips_oracool" data-bubble="b-oracool">
+          <img src="assets/mascots/jirafa-oraculo.webp" width="420" height="420" data-i18n-alt="alt_o_cameo" alt="" loading="lazy">
+        </button>
+        <p class="bubble bubble--cameo" id="b-oracool" aria-live="polite"></p>
+      </article>
+    </section>
+
+    <section class="project p-blockout wrap" id="blockout" aria-labelledby="blockout-t">
+      <article class="project__card sticker reveal">
+        <div class="project__body">
+          <div class="project__text">
+            <header class="project__head">
+              <span class="appicon"><img src="assets/blockout-icon.webp" width="88" height="88" data-i18n-alt="alt_blockout" alt="" loading="lazy"></span>
+              <div>
+                <span class="pill" data-i18n="k_pill"></span>
+                <h2 id="blockout-t" data-i18n="name_blockout"></h2>
+              </div>
+            </header>
+            <p class="project__hook" data-i18n="k_hook"></p>
+            <p class="project__story" data-i18n="k_story"></p>
+            <div class="badges">
+              <a class="badge" href="https://play.google.com/store/apps/details?id=com.canteraslife.blockout" target="_blank" rel="noopener"><img src="assets/badge-play.webp" width="404" height="120" data-i18n-alt="alt_badge_play" alt=""></a>
+              <a class="badge badge--web" href="https://blockoutapp.canteraslife.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span data-i18n="link_landing"></span></a>
+            </div>
+          </div>
+          <div class="deck deck--phone" role="group" data-i18n-aria-label="gallery_label">
+            <div class="deck__stage" style="--ratio:440/952">
+                <img class="deck__card" src="assets/shots/blockout-4.webp" width="440" height="952" data-i18n-alt="alt_k_shot4" alt="" loading="lazy" draggable="false">
+                <img class="deck__card" src="assets/shots/blockout-1.webp" width="440" height="952" data-i18n-alt="alt_k_shot1" alt="" loading="lazy" draggable="false">
+                <img class="deck__card" src="assets/shots/blockout-2.webp" width="440" height="952" data-i18n-alt="alt_k_shot2" alt="" loading="lazy" draggable="false">
+                <img class="deck__card" src="assets/shots/blockout-3.webp" width="440" height="952" data-i18n-alt="alt_k_shot3" alt="" loading="lazy" draggable="false">
+                <img class="deck__card" src="assets/shots/blockout-5.webp" width="440" height="952" data-i18n-alt="alt_k_shot5" alt="" loading="lazy" draggable="false">
+            </div>
+            <button type="button" class="deck__arrow deck__arrow--prev" data-i18n-aria-label="gallery_prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button type="button" class="deck__arrow deck__arrow--next" data-i18n-aria-label="gallery_next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            <div class="deck__dots"><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot"></button><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot"></button><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot"></button><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot"></button><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot"></button></div>
+          </div>
+        </div>
+        <button type="button" class="cameo" data-quips="quips_blockout" data-bubble="b-blockout">
+          <img src="assets/mascots/jirafa-podio.webp" width="420" height="578" data-i18n-alt="alt_k_cameo" alt="" loading="lazy">
+        </button>
+        <p class="bubble bubble--cameo" id="b-blockout" aria-live="polite"></p>
+      </article>
+    </section>
+
+    <section class="project p-biblioteca wrap" id="biblioteca" aria-labelledby="biblioteca-t">
+      <article class="project__card sticker reveal">
+        <div class="project__body">
+          <div class="project__text">
+            <header class="project__head">
+              <span class="appicon"><img src="assets/biblioteca.svg" width="88" height="88" data-i18n-alt="alt_biblioteca" alt="" loading="lazy"></span>
+              <div>
+                <span class="pill" data-i18n="l_pill"></span>
+                <h2 id="biblioteca-t" data-i18n="name_biblioteca"></h2>
+              </div>
+            </header>
+            <p class="project__hook" data-i18n="l_hook"></p>
+            <p class="project__story" data-i18n="l_story"></p>
+            <div class="badges">
+              <a class="badge badge--web" href="https://app-rho-lac-65.vercel.app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span data-i18n="link_demo"></span></a>
+            </div>
+          </div>
+          <div class="deck deck--phone" role="group" data-i18n-aria-label="gallery_label">
+            <div class="deck__stage" style="--ratio:440/952">
+                <img class="deck__card" src="assets/shots/biblioteca-1.webp" width="440" height="952" data-i18n-alt="alt_l_shot1" alt="" loading="lazy" draggable="false">
+                <img class="deck__card" src="assets/shots/biblioteca-2.webp" width="440" height="952" data-i18n-alt="alt_l_shot2" alt="" loading="lazy" draggable="false">
+                <img class="deck__card" src="assets/shots/biblioteca-3.webp" width="440" height="952" data-i18n-alt="alt_l_shot3" alt="" loading="lazy" draggable="false">
+                <img class="deck__card" src="assets/shots/biblioteca-4.webp" width="440" height="952" data-i18n-alt="alt_l_shot4" alt="" loading="lazy" draggable="false">
+            </div>
+            <button type="button" class="deck__arrow deck__arrow--prev" data-i18n-aria-label="gallery_prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button type="button" class="deck__arrow deck__arrow--next" data-i18n-aria-label="gallery_next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            <div class="deck__dots"><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot"></button><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot"></button><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot"></button><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot"></button></div>
+          </div>
+        </div>
+        <button type="button" class="cameo" data-quips="quips_biblioteca" data-bubble="b-biblioteca">
+          <img src="assets/mascots/mono-lee.webp" width="420" height="510" data-i18n-alt="alt_l_cameo" alt="" loading="lazy">
+        </button>
+        <p class="bubble bubble--cameo" id="b-biblioteca" aria-live="polite"></p>
+      </article>
+    </section>
+
+    <section class="project p-juegos wrap" id="juegos" aria-labelledby="juegos-t">
+      <article class="project__card sticker reveal">
+        <div class="project__body">
+          <div class="project__text">
+            <header class="project__head">
+              <span class="appicon"><img src="assets/juegos.svg" width="88" height="88" data-i18n-alt="alt_juegos" alt="" loading="lazy"></span>
+              <div>
+                <span class="pill" data-i18n="g_pill"></span>
+                <h2 id="juegos-t" data-i18n="name_juegos"></h2>
+              </div>
+            </header>
+            <p class="project__hook" data-i18n="g_hook"></p>
+            <p class="project__story" data-i18n="g_story"></p>
+            <div class="badges">
+              <a class="badge badge--web" href="https://juegos.canteraslife.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span data-i18n="link_games"></span></a>
+              <a class="badge badge--web" href="https://whenidream.canteraslife.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span data-i18n="link_wid"></span></a>
+            </div>
+          </div>
+          <div class="gamelist">
+            <p class="gamelist__title" data-i18n="g_list_title"></p>
+            <ul class="gamelist__chips">
+              <li><span aria-hidden="true">🕵️</span> <span data-i18n="g_c1"></span></li>
+              <li><span aria-hidden="true">🎭</span> <span data-i18n="g_c2"></span></li>
+              <li><span aria-hidden="true">⏱️</span> <span data-i18n="g_c3"></span></li>
+              <li><span aria-hidden="true">🌙</span> <span data-i18n="g_c4"></span></li>
+              <li><span aria-hidden="true">🔴</span> <span data-i18n="g_c5"></span></li>
+              <li><span aria-hidden="true">♾️</span> <span data-i18n="g_c6"></span></li>
+              <li><span aria-hidden="true">🧠</span> <span data-i18n="g_c7"></span></li>
+              <li><span aria-hidden="true">💀</span> <span data-i18n="g_c8"></span></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="contact wrap" id="contacto" aria-labelledby="contact-t">
+      <div class="contact__card sticker reveal">
+        <img class="contact__giraffe" src="assets/mascots/jirafa-idea.webp" width="420" height="419" data-i18n-alt="alt_contact" alt="" loading="lazy">
+        <div class="contact__text">
+          <h2 id="contact-t" data-i18n="contact_title"></h2>
+          <p data-i18n="contact_lead"></p>
+          <a class="btn btn--sun mail" href="#contacto" data-i18n="contact_btn"></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot wrap">
+    <p data-i18n="footer_note"></p>
+    <a href="#inicio" data-i18n="footer_top"></a>
+  </footer>
+
+  <script src="i18n.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
