@@ -138,15 +138,16 @@ button { font: inherit; color: inherit; }
 .t-oracool { background: var(--sun); color: #0f2a4a; }
 .t-blockout { background: #2f62f0; color: #fff; }
 .t-biblioteca { background: #fae8c4; color: #0e0e10; }
-.t-juegos { background: #4f46e5; color: #fff; }
-.index__grid li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.t-juegos { background: #2b4c7e; color: #fff; }
+/* En móvil (2 columnas) la última suelta va centrada y del mismo tamaño que las demás */
+@media (max-width: 719px) { .index__grid li:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 8px); } }
 
 /* Proyectos: tema por app */
 .p-brutox { --p-bg: #141417; --p-ink: #fff; --p-soft: #cfcfd6; }
 .p-oracool { --p-bg: #ffc93c; --p-ink: #0f2a4a; --p-soft: #33465e; }
 .p-blockout { --p-bg: #2f62f0; --p-ink: #fff; --p-soft: #e2e9ff; }
 .p-biblioteca { --p-bg: #fae8c4; --p-ink: #0e0e10; --p-soft: #4f4636; }
-.p-juegos { --p-bg: #4f46e5; --p-ink: #fff; --p-soft: #e0e7ff; }
+.p-juegos { --p-bg: #2b4c7e; --p-ink: #fff; --p-soft: #dbe6f5; }
 
 .project { padding-top: 84px; scroll-margin-top: 60px; }
 .project__card { position: relative; background: var(--p-bg); color: var(--p-ink); padding: 30px 20px 26px; }
@@ -263,3 +264,4 @@ button { font: inherit; color: inherit; }
 .gamelist__title { margin: 0 0 12px; font-weight: 800; }
 .gamelist__chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
 .gamelist__chips li { padding: 8px 14px; border-radius: 999px; background: var(--paper); color: var(--ink); border: var(--line) solid var(--ink); box-shadow: 2px 2px 0 var(--ink); font-weight: 700; }
+.gamelist__title--tools { margin-top: 22px; }

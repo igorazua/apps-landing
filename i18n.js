@@ -3,7 +3,7 @@
 window.I18N = {
   es: {
     meta_title: 'Igor · Lo que he construido',
-    meta_desc: 'Brutox, Oracool, Block Out, Biblioteca y Juegos de viaje: las apps que he creado, de la idea a la tienda.',
+    meta_desc: 'Brutox, Oracool, Block Out, Biblioteca y Modo Avión: las apps que he creado, de la idea a la tienda.',
 
     nav_label: 'Principal',
     nav_projects: 'Proyectos',
@@ -91,11 +91,15 @@ window.I18N = {
     l_hook: 'Todo lo que te ha formado, en una estantería.',
     l_story: 'Las pelis, series, libros, música y juegos de mesa que te han marcado, ordenados a tu manera en estanterías que compartes con tus amigos. Y cuando no sabes qué elegir, te ayuda a decidir qué ves, lees o escuchas hoy.',
     /* Juegos de viaje */
-    alt_juegos: 'Icono de Juegos de viaje: dos dados, uno blanco y otro amarillo',
-    name_juegos: 'Juegos de viaje',
-    g_pill: 'Web · funciona sin internet',
+    alt_juegos: 'Icono de Modo Avión: una ventanilla de avión con la persiana naranja a medio bajar y una nube',
+    name_juegos: 'Modo Avión',
+    g_pill: 'Juegos de viaje · sin internet',
     g_hook: 'Para el coche, el tren o la sobremesa: juegos en grupo con un solo móvil.',
-    g_story: 'Una colección de juegos para jugar con la gente que tienes al lado. Os pasáis el móvil de mano en mano y funciona sin cobertura, incluso en modo avión. Hay juegos para todo el grupo y otros para dos, contra el móvil incluido.',
+    g_story: 'Juegos para jugar con la gente que tienes al lado: os pasáis el móvil de mano en mano y funciona sin cobertura, incluso en modo avión. Hay juegos para todo el grupo y otros para dos, y herramientas para el viaje: para decidir a qué jugáis, llevar quién va ganando o repartir las cuentas.',
+    g_tools_title: 'Y para el viaje',
+    g_t1: '¿A qué jugamos?',
+    g_t2: 'Ganadores',
+    g_t3: 'Gastos compartidos',
     link_games: 'Abrir los juegos',
     link_wid: 'Jugar a When I Dream',
     g_list_title: 'Algunos de los juegos',
@@ -125,7 +129,7 @@ window.I18N = {
 
   en: {
     meta_title: 'Igor · What I have built',
-    meta_desc: 'Brutox, Oracool, Block Out, Biblioteca and Travel games: the apps I have made, from idea to app store.',
+    meta_desc: 'Brutox, Oracool, Block Out, Biblioteca and Modo Avión: the apps I have made, from idea to app store.',
 
     nav_label: 'Main',
     nav_projects: 'Projects',
@@ -209,11 +213,15 @@ window.I18N = {
     l_hook: 'Everything that shaped you, on one shelf.',
     l_story: 'The films, series, books, music and board games that left a mark on you, ordered your way on shelves you share with your friends. And when you cannot choose, it helps you decide what to watch, read or listen to today.',
     /* Juegos de viaje */
-    alt_juegos: 'Travel games icon: two dice, one white and one yellow',
-    name_juegos: 'Travel games',
-    g_pill: 'Web · works offline',
+    alt_juegos: 'Modo Avión icon: a plane window with the orange shade half down and a cloud',
+    name_juegos: 'Modo Avión',
+    g_pill: 'Travel games · offline',
     g_hook: 'For the car, the train or after dinner: group games on a single phone.',
-    g_story: 'A collection of games to play with whoever is next to you. Pass the phone around; it works without signal, even in airplane mode. There are games for the whole group and others for two, including against the phone.',
+    g_story: 'Games to play with whoever is next to you: pass the phone around and it works without signal, even in airplane mode. There are games for the whole group and others for two, plus tools for the trip: to pick what to play, keep track of who is winning or split the bills.',
+    g_tools_title: 'And for the trip',
+    g_t1: 'What shall we play?',
+    g_t2: 'Winners',
+    g_t3: 'Shared expenses',
     link_games: 'Open the games',
     link_wid: 'Play When I Dream',
     g_list_title: 'Some of the games',
