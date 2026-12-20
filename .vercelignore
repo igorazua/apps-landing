@@ -2,3 +2,9 @@
 .gitignore
 .vercelignore
 .env*
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+PROJECT_CONTEXT.md
+.memory/
+README.md

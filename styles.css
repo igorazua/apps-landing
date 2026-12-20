@@ -139,6 +139,7 @@ button { font: inherit; color: inherit; }
 .t-blockout { background: #2f62f0; color: #fff; }
 .t-biblioteca { background: #fae8c4; color: #0e0e10; }
 .t-juegos { background: #2b4c7e; color: #fff; }
+.t-tests { background: #1f6f68; color: #fff; }
 /* En móvil (2 columnas) la última suelta va centrada y del mismo tamaño que las demás */
 @media (max-width: 719px) { .index__grid li:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 8px); } }
 
@@ -148,6 +149,7 @@ button { font: inherit; color: inherit; }
 .p-blockout { --p-bg: #2f62f0; --p-ink: #fff; --p-soft: #e2e9ff; }
 .p-biblioteca { --p-bg: #fae8c4; --p-ink: #0e0e10; --p-soft: #4f4636; }
 .p-juegos { --p-bg: #2b4c7e; --p-ink: #fff; --p-soft: #dbe6f5; }
+.p-tests { --p-bg: #1f6f68; --p-ink: #fff; --p-soft: #d8f1ee; }
 
 .project { padding-top: 84px; scroll-margin-top: 60px; }
 .project__card { position: relative; background: var(--p-bg); color: var(--p-ink); padding: 30px 20px 26px; }
@@ -228,7 +230,7 @@ button { font: inherit; color: inherit; }
 /* Tablet y escritorio */
 @media (min-width: 720px) {
   .nav { display: flex; }
-  .index__grid { grid-template-columns: repeat(5, 1fr); max-width: 1040px; }
+  .index__grid { grid-template-columns: repeat(3, 1fr); max-width: 920px; }
   .project__card { padding: 40px 40px 36px; }
   .appicon { width: 92px; height: 92px; border-radius: 26px; }
   .appicon img { border-radius: 19px; }
@@ -240,6 +242,7 @@ button { font: inherit; color: inherit; }
   .contact__giraffe { width: 180px; margin: -50px 0 -10px; }
 }
 @media (min-width: 980px) {
+  .index__grid { grid-template-columns: repeat(6, 1fr); max-width: 1080px; }
   .hero { grid-template-columns: 1.05fr .95fr; padding-top: 56px; padding-bottom: 40px; }
   .project__body { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 48px; align-items: start; }
   .project__card { padding-bottom: 150px; }
@@ -265,3 +268,81 @@ button { font: inherit; color: inherit; }
 .gamelist__chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
 .gamelist__chips li { padding: 8px 14px; border-radius: 999px; background: var(--paper); color: var(--ink); border: var(--line) solid var(--ink); box-shadow: 2px 2px 0 var(--ink); font-weight: 700; }
 .gamelist__title--tools { margin-top: 22px; }
+
+/* Tests en la landing principal */
+.testlist { align-self: center; }
+.testlist__title { margin: 0 0 12px; font-weight: 800; }
+.testlist__items { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.testlist__link {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  padding: 14px 18px; border-radius: var(--r-md);
+  background: var(--paper); color: var(--ink); text-decoration: none;
+  border: var(--line) solid var(--ink); box-shadow: var(--shadow-sm);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.testlist__link:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+.testlist__link:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.testlist__text { display: flex; flex-direction: column; gap: 2px; }
+.testlist__text strong { font: 700 20px/1.15 var(--f-title); }
+.testlist__text span { font-size: 14.5px; color: var(--ink-soft); line-height: 1.35; }
+.testlist__arrow { flex: none; font: 700 22px/1 var(--f-title); }
+.badge--accent { background: var(--sun); color: var(--ink); border-color: var(--ink); }
+.badge--accent svg { stroke: var(--ink); }
+
+/* Página conjunta de Tests (/tests/) */
+.top__back {
+  display: inline-flex; align-items: center; gap: 6px;
+  font: 600 15px/1 var(--f-title); text-decoration: none;
+  padding: 9px 14px; border-radius: 999px;
+  background: var(--paper); border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--ink);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.top__back:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
+.tests-hero { padding-top: 42px; padding-bottom: 24px; max-width: 760px; }
+.tests-hero__title { font-size: clamp(40px, 9vw, 72px); margin: 16px 0 14px; }
+.tests-hero__title::after {
+  content: ''; display: block; width: 2.8em; max-width: 65%; height: .14em; margin-top: .14em;
+  background: var(--sun); border: 2px solid var(--ink); border-radius: 999px; transform: rotate(-1.2deg);
+}
+.tests-hero__lead { font-size: clamp(17px, 2.2vw, 19.5px); color: var(--ink-soft); max-width: 34em; }
+
+.tests-grid { display: grid; gap: 22px; padding-top: 14px; padding-bottom: 12px; }
+.test-card { display: flex; flex-direction: column; overflow: hidden; }
+.test-card__top {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+  padding: 22px 24px 18px;
+  background: var(--tc-bg); color: var(--tc-ink);
+  border-bottom: var(--line) solid var(--ink);
+}
+.test-card__top h2 { font-size: clamp(28px, 5vw, 34px); margin-top: 10px; }
+.test-card__icon {
+  flex: none; width: 48px; height: 48px; display: grid; place-items: center;
+  background: var(--paper); color: var(--ink);
+  border: 2px solid var(--ink); border-radius: 14px; box-shadow: 2px 2px 0 var(--ink);
+}
+.test-card__icon svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.test-card__body { display: flex; flex-direction: column; flex: 1; gap: 18px; padding: 22px 24px 24px; }
+.test-card__desc { color: var(--ink-soft); font-size: 16.5px; line-height: 1.55; }
+.test-card__chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.test-card__chips li {
+  padding: 5px 11px; border-radius: 999px;
+  background: var(--cream); color: var(--ink);
+  border: 2px solid var(--ink); font-size: 13.5px; font-weight: 700;
+}
+.test-card__cta { margin-top: auto; padding-top: 6px; }
+.test-card__cta .btn { width: 100%; }
+
+.tc-atlas { --tc-bg: #2b4c7e; --tc-ink: #fff; }
+.tc-querencia { --tc-bg: #e65c4f; --tc-ink: #fff; }
+.tc-cmv { --tc-bg: #1f6f68; --tc-ink: #fff; }
+
+.tests-note { padding-top: 28px; }
+.tests-note__box {
+  padding: 18px 22px; border-radius: var(--r-md);
+  background: var(--paper); border: var(--line) solid var(--ink); box-shadow: var(--shadow-sm);
+  color: var(--ink-soft); font-size: 15.5px; font-weight: 600;
+}
+
+@media (min-width: 900px) {
+  .tests-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+}

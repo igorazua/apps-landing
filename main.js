@@ -29,9 +29,9 @@ const CONTACT_EMAIL = 'blockout@canteraslife.com';
       el.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(t('mail_subject_general')) + '&body=' + encodeURIComponent(t('mail_body'));
     });
     document.querySelectorAll('.lang__btn').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
-    document.title = t('meta_title');
+    document.title = t(root.dataset.metaTitle || 'meta_title');
     var desc = document.querySelector('meta[name="description"]');
-    if (desc) desc.content = t('meta_desc');
+    if (desc) desc.content = t(root.dataset.metaDesc || 'meta_desc');
     document.querySelectorAll('.bubble.is-on').forEach(function (b) { b.classList.remove('is-on'); });
     document.querySelectorAll('[data-src-' + lang + ']').forEach(function (img) { img.src = img.getAttribute('data-src-' + lang); });
     try { localStorage.setItem(STORE_KEY, lang); } catch (e) {}
