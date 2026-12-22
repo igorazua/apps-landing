@@ -149,7 +149,6 @@ button { font: inherit; color: inherit; }
 .p-blockout { --p-bg: #2f62f0; --p-ink: #fff; --p-soft: #e2e9ff; }
 .p-biblioteca { --p-bg: #fae8c4; --p-ink: #0e0e10; --p-soft: #4f4636; }
 .p-juegos { --p-bg: #2b4c7e; --p-ink: #fff; --p-soft: #dbe6f5; }
-.p-tests { --p-bg: #1f6f68; --p-ink: #fff; --p-soft: #d8f1ee; }
 
 .project { padding-top: 84px; scroll-margin-top: 60px; }
 .project__card { position: relative; background: var(--p-bg); color: var(--p-ink); padding: 30px 20px 26px; }
@@ -269,35 +268,7 @@ button { font: inherit; color: inherit; }
 .gamelist__chips li { padding: 8px 14px; border-radius: 999px; background: var(--paper); color: var(--ink); border: var(--line) solid var(--ink); box-shadow: 2px 2px 0 var(--ink); font-weight: 700; }
 .gamelist__title--tools { margin-top: 22px; }
 
-/* Tests en la landing principal */
-.testlist { align-self: center; }
-.testlist__title { margin: 0 0 12px; font-weight: 800; }
-.testlist__items { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-.testlist__link {
-  display: flex; align-items: center; justify-content: space-between; gap: 14px;
-  padding: 14px 18px; border-radius: var(--r-md);
-  background: var(--paper); color: var(--ink); text-decoration: none;
-  border: var(--line) solid var(--ink); box-shadow: var(--shadow-sm);
-  transition: transform .15s ease, box-shadow .15s ease;
-}
-.testlist__link:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
-.testlist__link:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
-.testlist__text { display: flex; flex-direction: column; gap: 2px; }
-.testlist__text strong { font: 700 20px/1.15 var(--f-title); }
-.testlist__text span { font-size: 14.5px; color: var(--ink-soft); line-height: 1.35; }
-.testlist__arrow { flex: none; font: 700 22px/1 var(--f-title); }
-.badge--accent { background: var(--sun); color: var(--ink); border-color: var(--ink); }
-.badge--accent svg { stroke: var(--ink); }
-
 /* Página conjunta de Tests (/tests/) */
-.top__back {
-  display: inline-flex; align-items: center; gap: 6px;
-  font: 600 15px/1 var(--f-title); text-decoration: none;
-  padding: 9px 14px; border-radius: 999px;
-  background: var(--paper); border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--ink);
-  transition: transform .15s ease, box-shadow .15s ease;
-}
-.top__back:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
 .tests-hero { padding-top: 42px; padding-bottom: 24px; max-width: 760px; }
 .tests-hero__title { font-size: clamp(40px, 9vw, 72px); margin: 16px 0 14px; }
 .tests-hero__title::after {
