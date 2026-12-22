@@ -3,7 +3,7 @@
 window.I18N = {
   es: {
     meta_title: 'Igor · Lo que he construido',
-    meta_desc: 'Brutox, Oracool, Block Out, Biblioteca, Modo Avión y Oxion: las apps y tests que he creado.',
+    meta_desc: 'Brutox, Oracool, Block Out, Biblioteca, Modo Avión y OXION TESTS: las apps y tests que he creado.',
 
     nav_label: 'Principal',
     nav_projects: 'Proyectos',
@@ -120,7 +120,7 @@ window.I18N = {
 
     /* Tests */
     alt_tests: 'Icono de Oxion: una tarjeta crema con tres pruebas marcadas sobre fondo verde azulado',
-    name_tests: 'Oxion',
+    name_tests: 'OXION TESTS',
     t_pill: '3 tests · web',
 
     test_atlas_name: 'Solvian',
@@ -169,7 +169,7 @@ window.I18N = {
 
   en: {
     meta_title: 'Igor · What I have built',
-    meta_desc: 'Brutox, Oracool, Block Out, Biblioteca, Modo Avión and Oxion: the apps and tests I have made.',
+    meta_desc: 'Brutox, Oracool, Block Out, Biblioteca, Modo Avión and OXION TESTS: the apps and tests I have made.',
 
     nav_label: 'Main',
     nav_projects: 'Projects',
@@ -282,7 +282,7 @@ window.I18N = {
 
     /* Tests */
     alt_tests: 'Oxion icon: a cream card with three marked tests on a teal background',
-    name_tests: 'Oxion',
+    name_tests: 'OXION TESTS',
     t_pill: '3 web tests',
 
     test_atlas_name: 'Solvian',
