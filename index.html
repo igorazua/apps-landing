@@ -8,16 +8,19 @@
   <meta name="theme-color" content="#fff4df">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Igor · Lo que he construido">
-  <meta property="og:description" content="Las apps que he creado, de la idea a la tienda.">
-  <meta property="og:image" content="assets/mascots/jirafa-mesa.webp">
+  <meta property="og:description" content="Las apps y los tests que he creado, de la idea a la tienda.">
+  <meta property="og:url" content="https://igorazua.vercel.app/">
+  <meta property="og:image" content="https://igorazua.vercel.app/assets/mascots/jirafa-mesa.webp">
+  <link rel="canonical" href="https://igorazua.vercel.app/">
   <link rel="icon" href="assets/oracool-icon.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
   <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"igorazua","url":"https://igorazua.vercel.app/","inLanguage":["es","en"],"hasPart":[{"@type":"MobileApplication","name":"Brutox","operatingSystem":"iOS, Android","url":"https://brutox.canteraslife.com"},{"@type":"MobileApplication","name":"Oracool","operatingSystem":"iOS, Android","url":"https://oracool.canteraslife.com"},{"@type":"MobileApplication","name":"Block Out","operatingSystem":"Android","url":"https://blockoutapp.canteraslife.com"},{"@type":"WebApplication","name":"Modo Avión","url":"https://juegos.canteraslife.com"},{"@type":"WebApplication","name":"OXION TESTS","url":"https://igorazua.vercel.app/tests/"}]}</script>
 </head>
 <body>
-  <a class="skip" href="#proyectos" data-i18n="nav_projects"></a>
+  <a class="skip" href="#proyectos" data-i18n="nav_projects">Proyectos</a>
 
   <header class="top">
     <div class="wrap top__in">
@@ -26,15 +29,16 @@
           <img src="assets/oracool-icon.webp" alt="" width="34" height="34">
           <img src="assets/brutox-icon.webp" alt="" width="34" height="34">
         </span>
-        <span class="brand__txt"><strong>igorazua</strong><small data-i18n="brand_sub"></small></span>
+        <span class="brand__txt"><strong>igorazua</strong><small data-i18n="brand_sub">portfolio de apps</small></span>
       </a>
-      <nav class="nav" data-i18n-aria-label="nav_label">
-        <a href="#proyectos" data-i18n="nav_projects"></a>
-        <a href="#contacto" class="nav__cta" data-i18n="nav_contact"></a>
+      <nav class="nav" data-i18n-aria-label="nav_label" aria-label="Principal">
+        <a href="#proyectos" data-i18n="nav_projects">Proyectos</a>
+        <a href="#quien-soy" data-i18n="nav_about" hidden>Quién soy</a>
+        <a href="#contacto" class="nav__cta" data-i18n="nav_contact">Contacto</a>
       </nav>
-      <div class="lang" role="group" data-i18n-aria-label="lang_label">
-        <button type="button" class="lang__btn" data-lang="es" data-i18n-aria-label="lang_es"><img src="assets/spain.png" alt="" width="26" height="26"></button>
-        <button type="button" class="lang__btn" data-lang="en" data-i18n-aria-label="lang_en"><img src="assets/uk.png" alt="" width="26" height="26"></button>
+      <div class="lang" role="group" data-i18n-aria-label="lang_label" aria-label="Idioma">
+        <button type="button" class="lang__btn" data-lang="es" data-i18n-aria-label="lang_es" aria-label="Español"><img src="assets/spain.png" alt="" width="26" height="26"></button>
+        <button type="button" class="lang__btn" data-lang="en" data-i18n-aria-label="lang_en" aria-label="English"><img src="assets/uk.png" alt="" width="26" height="26"></button>
       </div>
     </div>
   </header>
@@ -42,17 +46,17 @@
   <main id="inicio">
     <section class="hero wrap">
       <div class="hero__text">
-        <p class="eyebrow" data-i18n="hero_eyebrow"></p>
-        <h1 class="hero__title" data-i18n="hero_title"></h1>
-        <p class="hero__lead" data-i18n="hero_lead"></p>
+        <p class="eyebrow" data-i18n="hero_eyebrow">Portfolio · España</p>
+        <h1 class="hero__title" data-i18n="hero_title">Lo que he construido</h1>
+        <p class="hero__lead" data-i18n="hero_lead">Apps que he creado de principio a fin, con su carácter y sus mascotas. Échales un ojo y pruébalas.</p>
         <div class="hero__ctas">
-          <a class="btn btn--ink" href="#proyectos" data-i18n="hero_cta"></a>
+          <a class="btn btn--ink" href="#proyectos" data-i18n="hero_cta">Ver los proyectos</a>
         </div>
       </div>
       <div class="hero__scene">
         <div class="hero__sun" aria-hidden="true"></div>
         <button type="button" class="mascot mascot--jirafa" data-quips="quips_jirafa" data-bubble="b-hero">
-          <img src="assets/mascots/jirafa-mesa.webp" width="720" height="566" data-i18n-alt="alt_hero_jirafa" alt="">
+          <img src="assets/mascots/jirafa-mesa.webp" width="720" height="566" data-i18n-alt="alt_hero_jirafa" alt="La jirafa de Oracool con gafas de sol, sentada frente a cuatro monitores llenos de gráficas">
         </button>
         <p class="bubble bubble--hero" id="b-hero" aria-live="polite"></p>
       </div>
@@ -60,39 +64,39 @@
 
     <section class="index wrap" id="proyectos" aria-labelledby="proj-t">
       <div class="section-head reveal">
-        <h2 id="proj-t" data-i18n="projects_title"></h2>
-        <p data-i18n="projects_lead"></p>
+        <h2 id="proj-t" data-i18n="projects_title">Los proyectos</h2>
+        <p data-i18n="projects_lead">Toca uno para verlo de cerca.</p>
       </div>
       <ul class="index__grid">
         <li class="reveal"><a class="tile sticker t-brutox" href="#brutox">
-          <span class="appicon appicon--sm"><img src="assets/brutox-icon.webp" width="72" height="72" data-i18n-alt="alt_brutox" alt=""></span>
-          <span class="tile__name" data-i18n="name_brutox"></span>
-          <span class="pill" data-i18n="b_pill"></span>
+          <span class="appicon appicon--sm"><img src="assets/brutox-icon.webp" width="72" height="72" data-i18n-alt="alt_brutox" alt="Icono de Brutox: la cara del babuino con un palillo en la boca"></span>
+          <span class="tile__name" data-i18n="name_brutox">Brutox</span>
+          <span class="pill" data-i18n="b_pill">iOS · Android</span>
         </a></li>
         <li class="reveal"><a class="tile sticker t-oracool" href="#oracool">
-          <span class="appicon appicon--sm"><img src="assets/oracool-icon.webp" width="72" height="72" data-i18n-alt="alt_oracool" alt=""></span>
-          <span class="tile__name" data-i18n="name_oracool"></span>
-          <span class="pill" data-i18n="o_pill"></span>
+          <span class="appicon appicon--sm"><img src="assets/oracool-icon.webp" width="72" height="72" data-i18n-alt="alt_oracool" alt="Icono de Oracool: la jirafa con gafas de sol sobre fondo azul"></span>
+          <span class="tile__name" data-i18n="name_oracool">Oracool</span>
+          <span class="pill" data-i18n="o_pill">iOS · Android</span>
         </a></li>
         <li class="reveal"><a class="tile sticker t-blockout" href="#blockout">
-          <span class="appicon appicon--sm"><img src="assets/blockout-icon.webp" width="72" height="72" data-i18n-alt="alt_blockout" alt=""></span>
-          <span class="tile__name" data-i18n="name_blockout"></span>
-          <span class="pill" data-i18n="k_pill"></span>
+          <span class="appicon appicon--sm"><img src="assets/blockout-icon.webp" width="72" height="72" data-i18n-alt="alt_blockout" alt="Icono de Block Out: dos puños chocando, uno naranja y otro azul"></span>
+          <span class="tile__name" data-i18n="name_blockout">Block Out</span>
+          <span class="pill" data-i18n="k_pill">Android · Web</span>
         </a></li>
         <li class="reveal"><a class="tile sticker t-biblioteca" href="#biblioteca">
-          <span class="appicon appicon--sm"><img src="assets/biblioteca.svg" width="72" height="72" data-i18n-alt="alt_biblioteca" alt=""></span>
-          <span class="tile__name" data-i18n="name_biblioteca"></span>
-          <span class="pill" data-i18n="l_pill"></span>
+          <span class="appicon appicon--sm"><img src="assets/biblioteca.svg" width="72" height="72" data-i18n-alt="alt_biblioteca" alt="Logo de Biblioteca: lomos de libro dorados sobre fondo negro"></span>
+          <span class="tile__name" data-i18n="name_biblioteca">Biblioteca</span>
+          <span class="pill" data-i18n="l_pill">Demo web · nombre provisional</span>
         </a></li>
         <li class="reveal"><a class="tile sticker t-juegos" href="#juegos">
-          <span class="appicon appicon--sm"><img src="assets/modo-avion.svg" width="72" height="72" data-i18n-alt="alt_juegos" alt=""></span>
-          <span class="tile__name" data-i18n="name_juegos"></span>
-          <span class="pill" data-i18n="g_pill"></span>
+          <span class="appicon appicon--sm"><img src="assets/modo-avion.svg" width="72" height="72" data-i18n-alt="alt_juegos" alt="Icono de Modo Avión: una ventanilla de avión con la persiana naranja a medio bajar y una nube"></span>
+          <span class="tile__name" data-i18n="name_juegos">Modo Avión</span>
+          <span class="pill" data-i18n="g_pill">Juegos de viaje · sin internet</span>
         </a></li>
-        <li class="reveal"><a class="tile sticker t-tests" href="tests/" id="tests">
-          <span class="appicon appicon--sm"><img src="assets/tests.svg" width="72" height="72" data-i18n-alt="alt_tests" alt=""></span>
-          <span class="tile__name" data-i18n="name_tests"></span>
-          <span class="pill" data-i18n="t_pill"></span>
+        <li class="reveal"><a class="tile sticker t-tests" href="#tests">
+          <span class="appicon appicon--sm"><img src="assets/oxion/icono.svg" width="72" height="72" data-i18n-alt="alt_tests" alt="Icono de Oxion: una persona de perfil con un hexágono coral en la cabeza, sobre fondo lavanda"></span>
+          <span class="tile__name" data-i18n="name_tests">OXION TESTS</span>
+          <span class="pill" data-i18n="t_pill">3 tests · web</span>
         </a></li>
       </ul>
     </section>
@@ -102,36 +106,36 @@
         <div class="project__body">
           <div class="project__text">
             <header class="project__head">
-              <span class="appicon"><img src="assets/brutox-icon.webp" width="88" height="88" data-i18n-alt="alt_brutox" alt="" loading="lazy"></span>
+              <span class="appicon"><img src="assets/brutox-icon.webp" width="88" height="88" data-i18n-alt="alt_brutox" alt="Icono de Brutox: la cara del babuino con un palillo en la boca" loading="lazy"></span>
               <div>
-                <span class="pill" data-i18n="b_pill"></span>
-                <h2 id="brutox-t" data-i18n="name_brutox"></h2>
+                <span class="pill" data-i18n="b_pill">iOS · Android</span>
+                <h2 id="brutox-t" data-i18n="name_brutox">Brutox</h2>
               </div>
             </header>
-            <p class="project__hook" data-i18n="b_hook"></p>
-            <p class="project__story" data-i18n="b_story"></p>
+            <p class="project__hook" data-i18n="b_hook">La app de motivación que no te dora la píldora.</p>
+            <p class="project__story" data-i18n="b_story">Conoce a Brutox, tu coach brutal y tóxico, que te recuerda cada día en qué estás fallando. Le cuentas tus vicios, tus metas y hasta quién es tu rival, y él se encarga de que no se te olvide.</p>
             <div class="badges">
-              <a class="badge" href="https://apps.apple.com/us/app/brutox-sarcastic-motivation/id6759983138" target="_blank" rel="noopener"><img src="assets/badge-appstore.webp" width="405" height="120" data-i18n-alt="alt_badge_appstore" alt=""></a>
-              <a class="badge" href="https://play.google.com/store/apps/details?id=com.brutox.app" target="_blank" rel="noopener"><img src="assets/badge-play.webp" width="404" height="120" data-i18n-alt="alt_badge_play" alt=""></a>
-              <a class="badge badge--web" href="https://brutox.canteraslife.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span data-i18n="link_landing"></span></a>
+              <a class="badge" href="https://apps.apple.com/us/app/brutox-sarcastic-motivation/id6759983138" target="_blank" rel="noopener"><img src="assets/badge-appstore.webp" width="405" height="120" data-i18n-alt="alt_badge_appstore" alt="Descargar en App Store"></a>
+              <a class="badge" href="https://play.google.com/store/apps/details?id=com.brutox.app" target="_blank" rel="noopener"><img src="assets/badge-play.webp" width="404" height="120" data-i18n-alt="alt_badge_play" alt="Disponible en Google Play"></a>
+              <a class="badge badge--web" href="https://brutox.canteraslife.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span data-i18n="link_landing">Ver la web</span></a>
             </div>
           </div>
-          <div class="deck deck--store" role="group" data-i18n-aria-label="gallery_label">
+          <div class="deck deck--store" role="group" data-i18n-aria-label="gallery_label" aria-label="Capturas">
             <div class="deck__stage" style="--ratio:480/1039">
-                <img class="deck__card" src="assets/shots/brutox-es-1.webp" data-src-es="assets/shots/brutox-es-1.webp" data-src-en="assets/shots/brutox-en-1.webp" width="480" height="1039" data-i18n-alt="alt_b_shot1" alt="" loading="lazy" draggable="false">
-                <img class="deck__card" src="assets/shots/brutox-es-2.webp" data-src-es="assets/shots/brutox-es-2.webp" data-src-en="assets/shots/brutox-en-2.webp" width="480" height="1039" data-i18n-alt="alt_b_shot2" alt="" loading="lazy" draggable="false">
-                <img class="deck__card" src="assets/shots/brutox-es-3.webp" data-src-es="assets/shots/brutox-es-3.webp" data-src-en="assets/shots/brutox-en-3.webp" width="480" height="1039" data-i18n-alt="alt_b_shot3" alt="" loading="lazy" draggable="false">
-                <img class="deck__card" src="assets/shots/brutox-es-4.webp" data-src-es="assets/shots/brutox-es-4.webp" data-src-en="assets/shots/brutox-en-4.webp" width="480" height="1039" data-i18n-alt="alt_b_shot4" alt="" loading="lazy" draggable="false">
-                <img class="deck__card" src="assets/shots/brutox-es-5.webp" data-src-es="assets/shots/brutox-es-5.webp" data-src-en="assets/shots/brutox-en-5.webp" width="480" height="1039" data-i18n-alt="alt_b_shot5" alt="" loading="lazy" draggable="false">
-                <img class="deck__card" src="assets/shots/brutox-es-6.webp" data-src-es="assets/shots/brutox-es-6.webp" data-src-en="assets/shots/brutox-en-6.webp" width="480" height="1039" data-i18n-alt="alt_b_shot6" alt="" loading="lazy" draggable="false">
+                <img class="deck__card" src="assets/shots/brutox-es-1.webp" data-src-es="assets/shots/brutox-es-1.webp" data-src-en="assets/shots/brutox-en-1.webp" width="480" height="1039" data-i18n-alt="alt_b_shot1" alt="Brutox en la App Store: motivación inversa" loading="lazy" draggable="false">
+                <img class="deck__card" src="assets/shots/brutox-es-2.webp" data-src-es="assets/shots/brutox-es-2.webp" data-src-en="assets/shots/brutox-en-2.webp" width="480" height="1039" data-i18n-alt="alt_b_shot2" alt="Brutox en la App Store: para ya de mentirte" loading="lazy" draggable="false">
+                <img class="deck__card" src="assets/shots/brutox-es-3.webp" data-src-es="assets/shots/brutox-es-3.webp" data-src-en="assets/shots/brutox-en-3.webp" width="480" height="1039" data-i18n-alt="alt_b_shot3" alt="Brutox en la App Store: impulsado por tu vida" loading="lazy" draggable="false">
+                <img class="deck__card" src="assets/shots/brutox-es-4.webp" data-src-es="assets/shots/brutox-es-4.webp" data-src-en="assets/shots/brutox-en-4.webp" width="480" height="1039" data-i18n-alt="alt_b_shot4" alt="Brutox en la App Store: utiliza tus rivales" loading="lazy" draggable="false">
+                <img class="deck__card" src="assets/shots/brutox-es-5.webp" data-src-es="assets/shots/brutox-es-5.webp" data-src-en="assets/shots/brutox-en-5.webp" width="480" height="1039" data-i18n-alt="alt_b_shot5" alt="Brutox en la App Store: supera tus debilidades" loading="lazy" draggable="false">
+                <img class="deck__card" src="assets/shots/brutox-es-6.webp" data-src-es="assets/shots/brutox-es-6.webp" data-src-en="assets/shots/brutox-en-6.webp" width="480" height="1039" data-i18n-alt="alt_b_shot6" alt="Brutox en la App Store: guarda tus frases favoritas" loading="lazy" draggable="false">
             </div>
-            <button type="button" class="deck__arrow deck__arrow--prev" data-i18n-aria-label="gallery_prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-            <button type="button" class="deck__arrow deck__arrow--next" data-i18n-aria-label="gallery_next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-            <div class="deck__dots"><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot"></button><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot"></button><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot"></button><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot"></button><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot"></button><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot"></button></div>
+            <button type="button" class="deck__arrow deck__arrow--prev" data-i18n-aria-label="gallery_prev" aria-label="Captura anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button type="button" class="deck__arrow deck__arrow--next" data-i18n-aria-label="gallery_next" aria-label="Captura siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            <div class="deck__dots"><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot" aria-label="Ir a la captura"></button><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot" aria-label="Ir a la captura"></button><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot" aria-label="Ir a la captura"></button><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot" aria-label="Ir a la captura"></button><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot" aria-label="Ir a la captura"></button><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot" aria-label="Ir a la captura"></button></div>
           </div>
         </div>
         <button type="button" class="cameo" data-quips="quips_brutox" data-bubble="b-brutox">
-          <img src="assets/mascots/mono-boxeo.webp" width="420" height="507" data-i18n-alt="alt_b_cameo" alt="" loading="lazy">
+          <img src="assets/mascots/mono-boxeo.webp" width="420" height="507" data-i18n-alt="alt_b_cameo" alt="El babuino de Brutox con guantes de boxeo" loading="lazy">
         </button>
         <p class="bubble bubble--cameo" id="b-brutox" aria-live="polite"></p>
       </article>
@@ -142,36 +146,36 @@
         <div class="project__body">
           <div class="project__text">
             <header class="project__head">
-              <span class="appicon"><img src="assets/oracool-icon.webp" width="88" height="88" data-i18n-alt="alt_oracool" alt="" loading="lazy"></span>
+              <span class="appicon"><img src="assets/oracool-icon.webp" width="88" height="88" data-i18n-alt="alt_oracool" alt="Icono de Oracool: la jirafa con gafas de sol sobre fondo azul" loading="lazy"></span>
               <div>
-                <span class="pill" data-i18n="o_pill"></span>
-                <h2 id="oracool-t" data-i18n="name_oracool"></h2>
+                <span class="pill" data-i18n="o_pill">iOS · Android</span>
+                <h2 id="oracool-t" data-i18n="name_oracool">Oracool</h2>
               </div>
             </header>
-            <p class="project__hook" data-i18n="o_hook"></p>
-            <p class="project__story" data-i18n="o_story"></p>
+            <p class="project__hook" data-i18n="o_hook">Sabes lo que va a pasar. Guárdalo en un cofre y demuéstralo cuando llegue el día.</p>
+            <p class="project__story" data-i18n="o_story">Nació de las apuestas de bar: «Javi lo deja con María en Erasmus». Escribes tu predicción, eliges cuándo se abre y la guardas bajo llave. Cuando llega la fecha, todo el grupo ve quién la clavó.</p>
             <div class="badges">
-              <a class="badge" href="https://apps.apple.com/es/app/oracool/id6756481577" target="_blank" rel="noopener"><img src="assets/badge-appstore.webp" width="405" height="120" data-i18n-alt="alt_badge_appstore" alt=""></a>
-              <a class="badge" href="https://play.google.com/store/apps/details?id=com.oracool.app" target="_blank" rel="noopener"><img src="assets/badge-play.webp" width="404" height="120" data-i18n-alt="alt_badge_play" alt=""></a>
-              <a class="badge badge--web" href="https://oracool.canteraslife.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span data-i18n="link_landing"></span></a>
+              <a class="badge" href="https://apps.apple.com/es/app/oracool/id6756481577" target="_blank" rel="noopener"><img src="assets/badge-appstore.webp" width="405" height="120" data-i18n-alt="alt_badge_appstore" alt="Descargar en App Store"></a>
+              <a class="badge" href="https://play.google.com/store/apps/details?id=com.oracool.app" target="_blank" rel="noopener"><img src="assets/badge-play.webp" width="404" height="120" data-i18n-alt="alt_badge_play" alt="Disponible en Google Play"></a>
+              <a class="badge badge--web" href="https://oracool.canteraslife.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span data-i18n="link_landing">Ver la web</span></a>
             </div>
           </div>
-          <div class="deck deck--store" role="group" data-i18n-aria-label="gallery_label">
+          <div class="deck deck--store" role="group" data-i18n-aria-label="gallery_label" aria-label="Capturas">
             <div class="deck__stage" style="--ratio:480/1039">
-                <img class="deck__card" src="assets/shots/oracool-1.webp" width="480" height="1039" data-i18n-alt="alt_o_shot1" alt="" loading="lazy" draggable="false">
-                <img class="deck__card" src="assets/shots/oracool-2.webp" width="480" height="1039" data-i18n-alt="alt_o_shot2" alt="" loading="lazy" draggable="false">
-                <img class="deck__card" src="assets/shots/oracool-3.webp" width="480" height="1039" data-i18n-alt="alt_o_shot3" alt="" loading="lazy" draggable="false">
-                <img class="deck__card" src="assets/shots/oracool-4.webp" width="480" height="1039" data-i18n-alt="alt_o_shot4" alt="" loading="lazy" draggable="false">
-                <img class="deck__card" src="assets/shots/oracool-5.webp" width="480" height="1039" data-i18n-alt="alt_o_shot5" alt="" loading="lazy" draggable="false">
-                <img class="deck__card" src="assets/shots/oracool-6.webp" width="480" height="1039" data-i18n-alt="alt_o_shot6" alt="" loading="lazy" draggable="false">
+                <img class="deck__card" src="assets/shots/oracool-1.webp" width="480" height="1039" data-i18n-alt="alt_o_shot1" alt="Oracool en la App Store: predice el futuro" loading="lazy" draggable="false">
+                <img class="deck__card" src="assets/shots/oracool-2.webp" width="480" height="1039" data-i18n-alt="alt_o_shot2" alt="Oracool en la App Store: nuevos cofres cada lunes" loading="lazy" draggable="false">
+                <img class="deck__card" src="assets/shots/oracool-3.webp" width="480" height="1039" data-i18n-alt="alt_o_shot3" alt="Oracool en la App Store: grupos privados con tus amigos" loading="lazy" draggable="false">
+                <img class="deck__card" src="assets/shots/oracool-4.webp" width="480" height="1039" data-i18n-alt="alt_o_shot4" alt="Oracool en la App Store: descubre y valora otros aciertos" loading="lazy" draggable="false">
+                <img class="deck__card" src="assets/shots/oracool-5.webp" width="480" height="1039" data-i18n-alt="alt_o_shot5" alt="Oracool en la App Store: sube al ranking" loading="lazy" draggable="false">
+                <img class="deck__card" src="assets/shots/oracool-6.webp" width="480" height="1039" data-i18n-alt="alt_o_shot6" alt="Oracool en la App Store: todas tus notificaciones" loading="lazy" draggable="false">
             </div>
-            <button type="button" class="deck__arrow deck__arrow--prev" data-i18n-aria-label="gallery_prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-            <button type="button" class="deck__arrow deck__arrow--next" data-i18n-aria-label="gallery_next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-            <div class="deck__dots"><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot"></button><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot"></button><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot"></button><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot"></button><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot"></button><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot"></button></div>
+            <button type="button" class="deck__arrow deck__arrow--prev" data-i18n-aria-label="gallery_prev" aria-label="Captura anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button type="button" class="deck__arrow deck__arrow--next" data-i18n-aria-label="gallery_next" aria-label="Captura siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            <div class="deck__dots"><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot" aria-label="Ir a la captura"></button><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot" aria-label="Ir a la captura"></button><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot" aria-label="Ir a la captura"></button><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot" aria-label="Ir a la captura"></button><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot" aria-label="Ir a la captura"></button><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot" aria-label="Ir a la captura"></button></div>
           </div>
         </div>
         <button type="button" class="cameo" data-quips="quips_oracool" data-bubble="b-oracool">
-          <img src="assets/mascots/jirafa-oraculo.webp" width="420" height="420" data-i18n-alt="alt_o_cameo" alt="" loading="lazy">
+          <img src="assets/mascots/jirafa-oraculo.webp" width="420" height="420" data-i18n-alt="alt_o_cameo" alt="La jirafa vestida de adivina con una bola de cristal" loading="lazy">
         </button>
         <p class="bubble bubble--cameo" id="b-oracool" aria-live="polite"></p>
       </article>
@@ -182,34 +186,34 @@
         <div class="project__body">
           <div class="project__text">
             <header class="project__head">
-              <span class="appicon"><img src="assets/blockout-icon.webp" width="88" height="88" data-i18n-alt="alt_blockout" alt="" loading="lazy"></span>
+              <span class="appicon"><img src="assets/blockout-icon.webp" width="88" height="88" data-i18n-alt="alt_blockout" alt="Icono de Block Out: dos puños chocando, uno naranja y otro azul" loading="lazy"></span>
               <div>
-                <span class="pill" data-i18n="k_pill"></span>
-                <h2 id="blockout-t" data-i18n="name_blockout"></h2>
+                <span class="pill" data-i18n="k_pill">Android · Web</span>
+                <h2 id="blockout-t" data-i18n="name_blockout">Block Out</h2>
               </div>
             </header>
-            <p class="project__hook" data-i18n="k_hook"></p>
-            <p class="project__story" data-i18n="k_story"></p>
+            <p class="project__hook" data-i18n="k_hook">Apuestas entre amigos, sin dinero de por medio.</p>
+            <p class="project__story" data-i18n="k_story">Para la liga de pádel, el torneo del pueblo o la porra del grupo. Cada partido tiene sus cuotas y se apuesta con block-outs, una moneda de mentira que da piques de verdad.</p>
             <div class="badges">
-              <a class="badge" href="https://play.google.com/store/apps/details?id=com.canteraslife.blockout" target="_blank" rel="noopener"><img src="assets/badge-play.webp" width="404" height="120" data-i18n-alt="alt_badge_play" alt=""></a>
-              <a class="badge badge--web" href="https://blockoutapp.canteraslife.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span data-i18n="link_landing"></span></a>
+              <a class="badge" href="https://play.google.com/store/apps/details?id=com.canteraslife.blockout" target="_blank" rel="noopener"><img src="assets/badge-play.webp" width="404" height="120" data-i18n-alt="alt_badge_play" alt="Disponible en Google Play"></a>
+              <a class="badge badge--web" href="https://blockoutapp.canteraslife.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span data-i18n="link_landing">Ver la web</span></a>
             </div>
           </div>
-          <div class="deck deck--phone" role="group" data-i18n-aria-label="gallery_label">
+          <div class="deck deck--phone" role="group" data-i18n-aria-label="gallery_label" aria-label="Capturas">
             <div class="deck__stage" style="--ratio:440/952">
-                <img class="deck__card" src="assets/shots/blockout-4.webp" width="440" height="952" data-i18n-alt="alt_k_shot4" alt="" loading="lazy" draggable="false">
-                <img class="deck__card" src="assets/shots/blockout-1.webp" width="440" height="952" data-i18n-alt="alt_k_shot1" alt="" loading="lazy" draggable="false">
-                <img class="deck__card" src="assets/shots/blockout-2.webp" width="440" height="952" data-i18n-alt="alt_k_shot2" alt="" loading="lazy" draggable="false">
-                <img class="deck__card" src="assets/shots/blockout-3.webp" width="440" height="952" data-i18n-alt="alt_k_shot3" alt="" loading="lazy" draggable="false">
-                <img class="deck__card" src="assets/shots/blockout-5.webp" width="440" height="952" data-i18n-alt="alt_k_shot5" alt="" loading="lazy" draggable="false">
+                <img class="deck__card" src="assets/shots/blockout-4.webp" width="440" height="952" data-i18n-alt="alt_k_shot4" alt="Pantalla de Block Out: detalle de un partido con porcentajes y cuotas" loading="lazy" draggable="false">
+                <img class="deck__card" src="assets/shots/blockout-1.webp" width="440" height="952" data-i18n-alt="alt_k_shot1" alt="Pantalla de Block Out: tienda de avatares" loading="lazy" draggable="false">
+                <img class="deck__card" src="assets/shots/blockout-2.webp" width="440" height="952" data-i18n-alt="alt_k_shot2" alt="Pantalla de Block Out: avatar bloqueado con su misión" loading="lazy" draggable="false">
+                <img class="deck__card" src="assets/shots/blockout-3.webp" width="440" height="952" data-i18n-alt="alt_k_shot3" alt="Pantalla de Block Out: estadísticas de un jugador" loading="lazy" draggable="false">
+                <img class="deck__card" src="assets/shots/blockout-5.webp" width="440" height="952" data-i18n-alt="alt_k_shot5" alt="Pantalla de Block Out: panel de un torneo" loading="lazy" draggable="false">
             </div>
-            <button type="button" class="deck__arrow deck__arrow--prev" data-i18n-aria-label="gallery_prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-            <button type="button" class="deck__arrow deck__arrow--next" data-i18n-aria-label="gallery_next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-            <div class="deck__dots"><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot"></button><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot"></button><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot"></button><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot"></button><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot"></button></div>
+            <button type="button" class="deck__arrow deck__arrow--prev" data-i18n-aria-label="gallery_prev" aria-label="Captura anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button type="button" class="deck__arrow deck__arrow--next" data-i18n-aria-label="gallery_next" aria-label="Captura siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            <div class="deck__dots"><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot" aria-label="Ir a la captura"></button><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot" aria-label="Ir a la captura"></button><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot" aria-label="Ir a la captura"></button><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot" aria-label="Ir a la captura"></button><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot" aria-label="Ir a la captura"></button></div>
           </div>
         </div>
         <button type="button" class="cameo" data-quips="quips_blockout" data-bubble="b-blockout">
-          <img src="assets/mascots/jirafa-podio.webp" width="420" height="578" data-i18n-alt="alt_k_cameo" alt="" loading="lazy">
+          <img src="assets/mascots/jirafa-podio.webp" width="420" height="578" data-i18n-alt="alt_k_cameo" alt="La jirafa en lo alto del podio con un trofeo" loading="lazy">
         </button>
         <p class="bubble bubble--cameo" id="b-blockout" aria-live="polite"></p>
       </article>
@@ -220,32 +224,32 @@
         <div class="project__body">
           <div class="project__text">
             <header class="project__head">
-              <span class="appicon"><img src="assets/biblioteca.svg" width="88" height="88" data-i18n-alt="alt_biblioteca" alt="" loading="lazy"></span>
+              <span class="appicon"><img src="assets/biblioteca.svg" width="88" height="88" data-i18n-alt="alt_biblioteca" alt="Logo de Biblioteca: lomos de libro dorados sobre fondo negro" loading="lazy"></span>
               <div>
-                <span class="pill" data-i18n="l_pill"></span>
-                <h2 id="biblioteca-t" data-i18n="name_biblioteca"></h2>
+                <span class="pill" data-i18n="l_pill">Demo web · nombre provisional</span>
+                <h2 id="biblioteca-t" data-i18n="name_biblioteca">Biblioteca</h2>
               </div>
             </header>
-            <p class="project__hook" data-i18n="l_hook"></p>
-            <p class="project__story" data-i18n="l_story"></p>
+            <p class="project__hook" data-i18n="l_hook">Todo lo que te ha formado, en una estantería.</p>
+            <p class="project__story" data-i18n="l_story">Las pelis, series, libros, música y juegos de mesa que te han marcado, ordenados a tu manera en estanterías que compartes con tus amigos. Y cuando no sabes qué elegir, te ayuda a decidir qué ves, lees o escuchas hoy.</p>
             <div class="badges">
-              <a class="badge badge--web" href="https://app-rho-lac-65.vercel.app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span data-i18n="link_demo"></span></a>
+              <a class="badge badge--web" href="https://app-rho-lac-65.vercel.app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span data-i18n="link_demo">Abrir la demo</span></a>
             </div>
           </div>
-          <div class="deck deck--phone" role="group" data-i18n-aria-label="gallery_label">
+          <div class="deck deck--phone" role="group" data-i18n-aria-label="gallery_label" aria-label="Capturas">
             <div class="deck__stage" style="--ratio:440/952">
-                <img class="deck__card" src="assets/shots/biblioteca-1.webp" width="440" height="952" data-i18n-alt="alt_l_shot1" alt="" loading="lazy" draggable="false">
-                <img class="deck__card" src="assets/shots/biblioteca-2.webp" width="440" height="952" data-i18n-alt="alt_l_shot2" alt="" loading="lazy" draggable="false">
-                <img class="deck__card" src="assets/shots/biblioteca-3.webp" width="440" height="952" data-i18n-alt="alt_l_shot3" alt="" loading="lazy" draggable="false">
-                <img class="deck__card" src="assets/shots/biblioteca-4.webp" width="440" height="952" data-i18n-alt="alt_l_shot4" alt="" loading="lazy" draggable="false">
+                <img class="deck__card" src="assets/shots/biblioteca-1.webp" width="440" height="952" data-i18n-alt="alt_l_shot1" alt="Biblioteca: pantalla de bienvenida" loading="lazy" draggable="false">
+                <img class="deck__card" src="assets/shots/biblioteca-2.webp" width="440" height="952" data-i18n-alt="alt_l_shot2" alt="Biblioteca: elige qué estantería explorar" loading="lazy" draggable="false">
+                <img class="deck__card" src="assets/shots/biblioteca-3.webp" width="440" height="952" data-i18n-alt="alt_l_shot3" alt="Biblioteca: ¿por dónde tiramos hoy?" loading="lazy" draggable="false">
+                <img class="deck__card" src="assets/shots/biblioteca-4.webp" width="440" height="952" data-i18n-alt="alt_l_shot4" alt="Biblioteca: tu biblioteca" loading="lazy" draggable="false">
             </div>
-            <button type="button" class="deck__arrow deck__arrow--prev" data-i18n-aria-label="gallery_prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-            <button type="button" class="deck__arrow deck__arrow--next" data-i18n-aria-label="gallery_next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-            <div class="deck__dots"><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot"></button><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot"></button><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot"></button><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot"></button></div>
+            <button type="button" class="deck__arrow deck__arrow--prev" data-i18n-aria-label="gallery_prev" aria-label="Captura anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button type="button" class="deck__arrow deck__arrow--next" data-i18n-aria-label="gallery_next" aria-label="Captura siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            <div class="deck__dots"><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot" aria-label="Ir a la captura"></button><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot" aria-label="Ir a la captura"></button><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot" aria-label="Ir a la captura"></button><button type="button" class="deck__dot" data-i18n-aria-label="gallery_dot" aria-label="Ir a la captura"></button></div>
           </div>
         </div>
         <button type="button" class="cameo" data-quips="quips_biblioteca" data-bubble="b-biblioteca">
-          <img src="assets/mascots/mono-lee.webp" width="420" height="510" data-i18n-alt="alt_l_cameo" alt="" loading="lazy">
+          <img src="assets/mascots/mono-lee.webp" width="420" height="510" data-i18n-alt="alt_l_cameo" alt="El babuino de Brutox leyendo un papel con gafas" loading="lazy">
         </button>
         <p class="bubble bubble--cameo" id="b-biblioteca" aria-live="polite"></p>
       </article>
@@ -256,57 +260,130 @@
         <div class="project__body">
           <div class="project__text">
             <header class="project__head">
-              <span class="appicon"><img src="assets/modo-avion.svg" width="88" height="88" data-i18n-alt="alt_juegos" alt="" loading="lazy"></span>
+              <span class="appicon"><img src="assets/modo-avion.svg" width="88" height="88" data-i18n-alt="alt_juegos" alt="Icono de Modo Avión: una ventanilla de avión con la persiana naranja a medio bajar y una nube" loading="lazy"></span>
               <div>
-                <span class="pill" data-i18n="g_pill"></span>
-                <h2 id="juegos-t" data-i18n="name_juegos"></h2>
+                <span class="pill" data-i18n="g_pill">Juegos de viaje · sin internet</span>
+                <h2 id="juegos-t" data-i18n="name_juegos">Modo Avión</h2>
               </div>
             </header>
-            <p class="project__hook" data-i18n="g_hook"></p>
-            <p class="project__story" data-i18n="g_story"></p>
+            <p class="project__hook" data-i18n="g_hook">Para el coche, el tren o la sobremesa: juegos en grupo con un solo móvil.</p>
+            <p class="project__story" data-i18n="g_story">Juegos para jugar con la gente que tienes al lado: os pasáis el móvil de mano en mano y funciona sin cobertura, incluso en modo avión. Hay juegos para todo el grupo y otros para dos, y herramientas para el viaje: para decidir a qué jugáis, llevar quién va ganando o repartir las cuentas.</p>
             <div class="badges">
-              <a class="badge badge--web" href="https://juegos.canteraslife.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span data-i18n="link_games"></span></a>
-              <a class="badge badge--web" href="https://whenidream.canteraslife.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span data-i18n="link_wid"></span></a>
+              <a class="badge badge--web" href="https://juegos.canteraslife.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span data-i18n="link_games">Abrir los juegos</span></a>
+              <a class="badge badge--web" href="https://whenidream.canteraslife.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span data-i18n="link_wid">Jugar a When I Dream</span></a>
             </div>
           </div>
           <div class="gamelist">
-            <p class="gamelist__title" data-i18n="g_list_title"></p>
+            <p class="gamelist__title" data-i18n="g_list_title">Algunos de los juegos</p>
             <ul class="gamelist__chips">
-              <li><span aria-hidden="true">🕵️</span> <span data-i18n="g_c1"></span></li>
-              <li><span aria-hidden="true">🎭</span> <span data-i18n="g_c2"></span></li>
-              <li><span aria-hidden="true">⏱️</span> <span data-i18n="g_c3"></span></li>
-              <li><span aria-hidden="true">🌙</span> <span data-i18n="g_c4"></span></li>
-              <li><span aria-hidden="true">🔴</span> <span data-i18n="g_c5"></span></li>
-              <li><span aria-hidden="true">♾️</span> <span data-i18n="g_c6"></span></li>
-              <li><span aria-hidden="true">🧠</span> <span data-i18n="g_c7"></span></li>
-              <li><span aria-hidden="true">💀</span> <span data-i18n="g_c8"></span></li>
+              <li><span aria-hidden="true">🕵️</span> <span data-i18n="g_c1">El Espía</span></li>
+              <li><span aria-hidden="true">🎭</span> <span data-i18n="g_c2">Impostor</span></li>
+              <li><span aria-hidden="true">⏱️</span> <span data-i18n="g_c3">Time’s Up</span></li>
+              <li><span aria-hidden="true">🌙</span> <span data-i18n="g_c4">When I Dream</span></li>
+              <li><span aria-hidden="true">🔴</span> <span data-i18n="g_c5">4 en raya</span></li>
+              <li><span aria-hidden="true">♾️</span> <span data-i18n="g_c6">3 en raya infinito</span></li>
+              <li><span aria-hidden="true">🧠</span> <span data-i18n="g_c7">Acertijos</span></li>
+              <li><span aria-hidden="true">💀</span> <span data-i18n="g_c8">Black Stories</span></li>
             </ul>
-            <p class="gamelist__title gamelist__title--tools" data-i18n="g_tools_title"></p>
+            <p class="gamelist__title gamelist__title--tools" data-i18n="g_tools_title">Y para el viaje</p>
             <ul class="gamelist__chips">
-              <li><span aria-hidden="true">🎲</span> <span data-i18n="g_t1"></span></li>
-              <li><span aria-hidden="true">🏆</span> <span data-i18n="g_t2"></span></li>
-              <li><span aria-hidden="true">💸</span> <span data-i18n="g_t3"></span></li>
+              <li><span aria-hidden="true">🎲</span> <span data-i18n="g_t1">¿A qué jugamos?</span></li>
+              <li><span aria-hidden="true">🏆</span> <span data-i18n="g_t2">Ganadores</span></li>
+              <li><span aria-hidden="true">💸</span> <span data-i18n="g_t3">Gastos compartidos</span></li>
             </ul>
           </div>
         </div>
       </article>
     </section>
 
+    <section class="project p-tests wrap" id="tests" aria-labelledby="tests-t">
+      <article class="project__card sticker reveal">
+        <div class="project__body">
+          <div class="project__text">
+            <header class="project__head">
+              <span class="appicon"><img src="assets/oxion/icono.svg" width="88" height="88" data-i18n-alt="alt_tests" alt="Icono de Oxion: una persona de perfil con un hexágono coral en la cabeza, sobre fondo lavanda" loading="lazy"></span>
+              <div>
+                <span class="pill" data-i18n="t_section_pill">Web · gratis · sin correo</span>
+                <h2 id="tests-t" data-i18n="name_tests">OXION TESTS</h2>
+              </div>
+            </header>
+            <p class="project__hook" data-i18n="t_hook">Tres tests para saber cómo piensas, cómo quieres y cómo eres.</p>
+            <p class="project__story" data-i18n="t_story">Los haces desde el móvil y al terminar te llevas una tarjeta con tu resultado. Lo mejor viene después: pásala a tus amigos y comparad resultados.</p>
+            <div class="badges">
+              <a class="badge badge--web badge--oxion" href="tests/"><span data-i18n="link_tests_hub">Descubrir OXION</span></a>
+            </div>
+          </div>
+          <div class="testlist">
+            <p class="testlist__title" data-i18n="t_list_title">Entra directo al que quieras</p>
+            <ul class="testlist__items">
+              <li><a class="testlist__link tl-solvian" href="https://atlas.canteraslife.com/" target="_blank" rel="noopener">
+                <img src="assets/oxion/solvian.svg" width="56" height="56" alt="" loading="lazy">
+                <span class="testlist__text">
+                  <strong data-i18n="test_atlas_name">Solvian</strong>
+                  <span data-i18n="test_atlas_short">Mide tu inteligencia en seis áreas.</span>
+                  <small data-i18n="test_atlas_time">61 min, en 6 bloques</small>
+                </span>
+                <svg class="testlist__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+              </a></li>
+              <li><a class="testlist__link tl-erva" href="https://querencia-theta.vercel.app/" target="_blank" rel="noopener">
+                <img src="assets/oxion/erva.svg" width="56" height="56" alt="" loading="lazy">
+                <span class="testlist__text">
+                  <strong data-i18n="test_querencia_name">Erva</strong>
+                  <span data-i18n="test_querencia_short">Cómo das cariño y cómo necesitas recibirlo.</span>
+                  <small data-i18n="test_querencia_time">27 min</small>
+                </span>
+                <svg class="testlist__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+              </a></li>
+              <li><a class="testlist__link tl-idenis" href="https://como-me-ven.vercel.app/" target="_blank" rel="noopener">
+                <img src="assets/oxion/idenis.svg" width="56" height="56" alt="" loading="lazy">
+                <span class="testlist__text">
+                  <strong data-i18n="test_cmv_name">Idenis</strong>
+                  <span data-i18n="test_cmv_short">Cómo eres y cómo te ven los demás.</span>
+                  <small data-i18n="test_cmv_time">6 min</small>
+                </span>
+                <svg class="testlist__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+              </a></li>
+            </ul>
+          </div>
+        </div>
+        <span class="cameo cameo--still" aria-hidden="true"><img src="assets/oxion/persona.svg" width="256" height="256" alt="" loading="lazy"></span>
+      </article>
+    </section>
+
+    <section class="about wrap" id="quien-soy" hidden aria-labelledby="about-t">
+      <div class="about__card sticker reveal">
+        <div class="about__text">
+          <h2 id="about-t" data-i18n="about_title">Quién soy</h2>
+          <p class="about__lead" data-i18n="about_lead">Soy Igor y convierto ideas de sobremesa en apps que se pueden descargar.</p>
+          <p class="about__body" data-i18n="about_body">Hago el recorrido entero: la idea, el diseño, la app, su web y la subida a la tienda. Me gustan los productos con carácter. Por eso aquí te regaña un babuino y te lee el futuro una jirafa.</p>
+        </div>
+        <div class="about__scene" aria-hidden="true">
+          <img src="assets/mascots/jirafa-podio.webp" width="420" height="578" alt="" loading="lazy">
+          <img src="assets/mascots/mono-lee.webp" width="420" height="510" alt="" loading="lazy">
+        </div>
+        <ul class="about__facts">
+          <li><strong>6</strong> <span data-i18n="about_f1">proyectos en marcha</span></li>
+          <li><strong>3</strong> <span data-i18n="about_f2">apps en tiendas</span></li>
+          <li><strong>2</strong> <span data-i18n="about_f3">mascotas con mucho carácter</span></li>
+        </ul>
+      </div>
+    </section>
+
     <section class="contact wrap" id="contacto" aria-labelledby="contact-t">
       <div class="contact__card sticker reveal">
-        <img class="contact__giraffe" src="assets/mascots/jirafa-idea.webp" width="420" height="419" data-i18n-alt="alt_contact" alt="" loading="lazy">
+        <img class="contact__giraffe" src="assets/mascots/jirafa-idea.webp" width="420" height="419" data-i18n-alt="alt_contact" alt="La jirafa con una bombilla encendida sobre la cabeza" loading="lazy">
         <div class="contact__text">
-          <h2 id="contact-t" data-i18n="contact_title"></h2>
-          <p data-i18n="contact_lead"></p>
-          <a class="btn btn--sun mail" href="#contacto" data-i18n="contact_btn"></a>
+          <h2 id="contact-t" data-i18n="contact_title">¿Hablamos?</h2>
+          <p data-i18n="contact_lead">Si quieres saber más de alguna de las apps, escríbeme.</p>
+          <a class="btn btn--sun mail" href="#contacto" data-i18n="contact_btn">Escríbeme</a>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="foot wrap">
-    <p data-i18n="footer_note"></p>
-    <a href="#inicio" data-i18n="footer_top"></a>
+    <p data-i18n="footer_note">Hecho en España.</p>
+    <a href="#inicio" data-i18n="footer_top">Volver arriba</a>
   </footer>
 
   <script src="i18n.js"></script>

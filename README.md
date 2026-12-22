@@ -15,6 +15,7 @@ HTML, CSS y JS sin frameworks ni paso de build.
 - `index.html` — portada del portfolio / main portfolio page
 - `tests/index.html` — página conjunta de los 3 tests (Solvian, Erva e Idenis) / shared landing for the 3 tests
 - `styles.css`, `i18n.js`, `main.js` — estilos, traducciones ES/EN e interacciones / styles, ES/EN translations, and interactions
+- `tools/prerender.mjs` — copia los textos en español a `index.html`; ejecútalo tras cambiarlos / copies the Spanish copy into `index.html`; run it after editing
 - `assets/` — iconos, capturas e ilustraciones / icons, screenshots, and illustrations
 
 ## Abrir en local / Run locally

@@ -70,7 +70,9 @@ const CONTACT_EMAIL = 'blockout@canteraslife.com';
   if (jirafa) setTimeout(function () { speak(jirafa); }, 900);
 
   /* ---------- Entradas al hacer scroll; la mascota de cada ficha habla al llegar ---------- */
-  var reveals = document.querySelectorAll('.reveal');
+  /* Las piezas de cada ficha entran por separado, cuando se ven de verdad (en móvil quedan muy abajo) */
+  document.querySelectorAll('.project__text, .deck, .gamelist, .testlist, .cameo, .about__text, .about__scene, .about__facts').forEach(function (el) { el.classList.add('part'); });
+  var reveals = document.querySelectorAll('.reveal, .part');
   if (!('IntersectionObserver' in window) || reduce) {
     reveals.forEach(function (el) { el.classList.add('is-in'); });
   } else {
