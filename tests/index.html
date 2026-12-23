@@ -92,28 +92,25 @@ html[data-bg=ciruela] .top.solid{background:rgba(20,16,25,.8)}
 .thread .needle-core{fill:#fff}
 
 /* ---------- shared hero bits ---------- */
-.hero{position:relative;padding:1rem 0 2.5rem}
+.hero{position:relative;overflow:hidden;padding:1rem 0 2.5rem}
 .hero .wrap{position:relative;z-index:2}
 .hero h1 .l1,.hero h1 .l2{display:block}
 .hero h1 .l1,.hero h1 .l2{white-space:nowrap}
 .dot{display:inline-block;width:.17em;height:.17em;border-radius:50%;background:var(--thread);margin-left:.05em;overflow:hidden;text-indent:-9em;line-height:0;vertical-align:baseline;
   box-shadow:0 0 0 .03em rgba(236,90,67,.25),0 0 .35em rgba(236,90,67,.7)}
 .sub{color:var(--mu);font-size:1.1rem;line-height:1.45;max-width:30rem}
-.go{display:inline-flex;align-items:center;justify-content:center;gap:.7rem;min-height:54px;padding:0 1.5rem;border-radius:999px;background:var(--thread);color:#fff;font-weight:700;font-size:1.02rem;text-decoration:none;width:fit-content;box-shadow:0 10px 40px -10px rgba(236,90,67,.65)}
-.go b{font-size:1.15rem;line-height:1}
 
 /* b) Persona de E, con más fuerza */
 .hero-persona h1{font:900 clamp(3.4rem,16.5vw,9.6rem)/.8 var(--disp);letter-spacing:-.015em}
 .hero-persona .l2{text-shadow:calc(var(--mis)*-1px) 0 0 rgba(242,121,79,.78),calc(var(--mis)*1px) calc(var(--mis)*.5px) 0 rgba(82,201,180,.62)}
 .hero-persona .sub{margin-top:1.1rem}
 .hero-persona .mid{display:grid;max-width:30rem}
-.hero-persona .go{justify-self:center;margin-top:1.4rem;background:var(--tx);color:var(--bg);box-shadow:none}
 .pfig{position:relative;height:min(50svh,440px);margin-top:.6rem}
 .pfig::before{content:"";position:absolute;left:50%;top:50%;width:min(92vw,560px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
   background:conic-gradient(from 0deg,rgba(164,187,243,.20),rgba(255,123,151,.18),rgba(245,148,104,.20),rgba(82,201,180,.14),rgba(164,187,243,.20));
   -webkit-mask-image:radial-gradient(closest-side,#000 30%,transparent 72%);mask-image:radial-gradient(closest-side,#000 30%,transparent 72%)}
 .pfig::after{content:"";position:absolute;left:50%;top:50%;width:min(70vw,400px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:1px dashed var(--ln);pointer-events:none}
-#fig{position:fixed;inset:0;width:100%;height:100%;z-index:6;pointer-events:none;overflow:visible;display:none}
+#fig{position:fixed;inset:0;width:100%;height:100%;z-index:6;pointer-events:none;overflow:hidden;display:none}
 #fig .gh{mix-blend-mode:screen}
 
 /* ---------- choice row: three logos ---------- */
@@ -249,12 +246,14 @@ noscript p{padding:40px 20px;text-align:center}
 /* ---------- motion ---------- */
 @media (prefers-reduced-motion:no-preference){
   html{scroll-behavior:smooth}
-  .js .hero h1 .l1,.js .hero h1 .l2,.js .hero .sub,.js .hero .go{animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
-  .js .hero h1 .l2{animation-delay:.08s}.js .hero .sub{animation-delay:.2s}.js .hero .go{animation-delay:.3s}
+  .js .hero h1 .l1,.js .hero h1 .l2,.js .hero .sub{animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
+  .js .hero h1 .l2{animation-delay:.08s}.js .hero .sub{animation-delay:.2s}
   @keyframes rise{from{opacity:0;transform:translateY(26px)}}
   .js .dot{animation:pop .7s .55s cubic-bezier(.3,1.6,.4,1) both}
   @keyframes pop{from{transform:scale(0)}}
-  .pfig::before{animation:spin 60s linear infinite}
+  .pfig::before{animation:aura 60s linear infinite}
+  /* keeps the centring translate: a plain rotate would push the aura off to the right */
+  @keyframes aura{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
     .stage .rays{animation:spin 140s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
   .card .sweep{animation:sweep 8.5s ease-in-out infinite;animation-delay:var(--sd,2.6s)}
@@ -320,9 +319,8 @@ footer a{display:inline-block;padding:14px;color:inherit;text-decoration:underli
 .qdur{color:var(--mu);font-size:.95rem}
 
 /* fin 1 · fichas */
-.fichas{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:1.6rem -20px 0;padding:16px 11vw 24px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.fichas::-webkit-scrollbar{display:none}
-.ficha{flex:0 0 78vw;max-width:330px;height:420px;scroll-snap-align:center;perspective:1100px;text-decoration:none;display:block;-webkit-tap-highlight-color:transparent;border-radius:20px}
+.fichas{display:flex;justify-content:center;gap:28px;margin:2.4rem 0 0;padding:24px 0 10px}
+.ficha{flex:0 0 300px;height:430px;perspective:1100px;text-decoration:none;display:block;-webkit-tap-highlight-color:transparent;border-radius:20px}
 .fi-in{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.2,.8,.2,1)}
 .ficha.open .fi-in{transform:rotateY(180deg)}
 .fi-f{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.65rem;padding:24px 22px;border-radius:20px;overflow:hidden;text-align:center;color:var(--ink);
@@ -367,9 +365,6 @@ footer a{display:inline-block;padding:14px;color:inherit;text-decoration:underli
 .pts{list-style:none;margin:0 0 1.1rem;padding:0;display:flex;flex-direction:column;gap:12px;max-width:44ch}
 .qbody .fi-dur,.ori-txt .fi-dur{justify-content:flex-start;color:var(--mu);margin-top:-.4rem}
 .ori-txt .fi-dur{margin-top:.7rem}
-.dots{display:flex;justify-content:center;gap:9px}
-.dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.25);transition:background .3s,transform .3s}
-.dots i.on{background:var(--tx);transform:scale(1.3)}
 
 /* fin 2 · por pregunta */
 .qx{display:grid;gap:2rem;margin-top:1.8rem;text-align:left}
@@ -409,13 +404,29 @@ footer a{display:inline-block;padding:14px;color:inherit;text-decoration:underli
 .ori-more{background:none;border:0;color:var(--mu);text-decoration:underline;text-underline-offset:4px;font:600 .95rem var(--sans);cursor:pointer;min-height:44px}
 .ori-others{display:grid;gap:10px;width:100%;max-width:420px}
 
-@media (hover:hover) and (pointer:fine){
+/* the short version of the front, only for the stacked cards */
+.fi-front .fi-dur,.fi-go{display:none}
+/* phone and tablet: the three cards stacked, all on one screen, each one a plain link */
+@media (max-width:979.98px){
+  .fichas{flex-direction:column;align-items:center;gap:14px;margin:1.5rem 0 0;padding:4px}
+  .ficha{flex:none;width:100%;max-width:520px;height:auto}
+  .fi-in{transform-style:flat;transition:none}
+  .ficha.open .fi-in{transform:none}
+  .fi-back,.fi-front>.fi-hint{display:none}
+  .fi-front{position:relative;inset:auto;display:grid;grid-template-columns:64px minmax(0,1fr) 20px;column-gap:16px;row-gap:5px;align-items:center;justify-items:start;text-align:left;min-height:122px;padding:16px 18px;
+    box-shadow:0 0 0 2px rgba(255,255,255,.9),0 0 0 3.5px rgba(var(--rgb),.55),0 14px 34px -16px rgba(var(--rgb),.6)}
+  .fi-front .fi-logo{grid-area:1/1/4/2;width:64px;height:64px}
+  .fi-front .fi-n{grid-area:1/2;font-size:1.65rem}
+  .fi-front .fi-q{grid-area:2/2;font-size:1.02rem;max-width:none}
+  .fi-front .fi-dur{grid-area:3/2;display:flex;opacity:.78}
+  .fi-front .fi-go{grid-area:1/3/4/4;display:block;width:20px;height:20px;color:var(--lab)}
+  .fi-go svg{display:block;width:100%;height:100%}
+}
+
+@media (min-width:980px) and (hover:hover) and (pointer:fine){
   .ficha:hover .fi-in,.ficha:focus-visible .fi-in{transform:translateY(-14px) rotateY(180deg)}
 }
 @media (min-width:980px){
-  .fichas{overflow:visible;justify-content:center;margin:2.4rem 0 0;padding:24px 0 10px;gap:28px}
-  .ficha{flex:0 0 300px;height:430px}
-  .dots{display:none}
   .qx{grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:4.5rem;max-width:1100px;margin-inline:auto}
   .qprev{display:grid;place-items:center;width:calc(300px*.74);height:calc(512px*.74)}
   .qcard{grid-area:1/1;--s:.74;opacity:0;transform:translateY(16px) rotate(-3deg) scale(.96);transition:opacity .45s,transform .6s cubic-bezier(.2,.8,.2,1)}
@@ -484,8 +495,9 @@ var CFG={p:'persona',t:'c',l:'2',bg:'noche',
   lang:(function(){var v=Q.get('lang');if(v&&/^(es|en)/i.test(v))return v.slice(0,2).toLowerCase();
     var s=null;try{s=localStorage.getItem('igor-landing-lang');}catch(e){}if(s==='es'||s==='en')return s;
     return String(navigator.language||'es').toLowerCase().indexOf('es')===0?'es':'en';})()};
-var TRANS='hilo',FIN='1',HILO=false;
+var TRANS='hilo',FIN='1';
 var HOVER=!!(window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches);
+var NARROW=window.matchMedia?matchMedia('(max-width:979.98px)'):{matches:false};
 var RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 var BRAND='OXION';
 function go(k,v){
@@ -501,7 +513,6 @@ es:{
  langLabel:'Idioma', skip:'Ir a los tests', pick:'Elige tu test',
  h1a:'Atrévete a', h1b:'descubrirte',
  sub:'Explora cómo piensas, cómo quieres y qué rasgos definen tu personalidad.',
- cta:'Ver los tests',
  a_n:'Solvian', a_s:'cómo piensas', a_t:'Mide tu inteligencia en seis áreas.', a_cta:'Probar mi inteligencia',
  q_n:'Erva', q_s:'cómo quieres', q_t:'¿Cómo te gusta querer y que te quieran?', q_cta:'Descubrir cómo quiero',
  c_n:'Idenis', c_s:'cómo eres', c_t:'¿Qué tipo de persona eres?', c_cta:'Conocer mi personalidad',
@@ -519,7 +530,7 @@ es:{
  a_bh:'Tu mente, en seis áreas.', a_b1:'Obtén tu nota en cada área y una nota global.', a_b2:'Compárala con tus amigos.',
  q_bh:'Tu forma de querer, ordenada.', q_b1:'Sabrás de qué forma das cariño y de qué forma necesitas recibirlo.', q_b2:'Calcula tu compatibilidad con otra persona.',
  c_bh:'Lo que te define, sin adornos.', c_b1:'Descubres tus rasgos principales y qué tipo de persona eres.', c_b2:'Compáralo con cómo te ven desde fuera.',
- a_dur:'61 min en 6 bloques · Se guarda al acabar cada bloque', q_dur:'27 min', c_dur:'6 min',
+ a_dur:'60 min en 6 bloques · Se guarda al acabar cada bloque', q_dur:'27 min', c_dur:'6 min', a_min:'60 min', q_min:'27 min', c_min:'6 min',
  get:'Qué obtienes', others:'Ver los otros dos', flip:'Toca para ver más', flipH:'Pasa el ratón para ver más', ft:'{brand} · Atrévete a descubrirte.'
 },
 en:{
@@ -527,7 +538,6 @@ en:{
  langLabel:'Language', skip:'Skip to the tests', pick:'Choose your test',
  h1a:'Dare to discover', h1b:'yourself',
  sub:'Explore how you think, how you love and what traits define your personality.',
- cta:'See the tests',
  a_n:'Solvian', a_s:'how you think', a_t:'Measure your intelligence in six areas.', a_cta:'Test my intelligence',
  q_n:'Erva', q_s:'how you love', q_t:'How do you like to love and be loved?', q_cta:'Discover how I love',
  c_n:'Idenis', c_s:'who you are', c_t:'What kind of person are you?', c_cta:'Know my personality',
@@ -545,7 +555,7 @@ en:{
  a_bh:'Your mind, in six areas.', a_b1:'Get a score in each area and an overall score.', a_b2:'Compare it with your friends.',
  q_bh:'The way you love, in order.', q_b1:'Find out how you give affection and how you need to receive it.', q_b2:'Work out your compatibility with someone else.',
  c_bh:'What defines you, no frills.', c_b1:'Discover your main traits and what kind of person you are.', c_b2:'Compare it with how others see you.',
- a_dur:'61 min in 6 sections · Saved after each section', q_dur:'27 min', c_dur:'6 min',
+ a_dur:'60 min in 6 sections · Saved after each section', q_dur:'27 min', c_dur:'6 min', a_min:'60 min', q_min:'27 min', c_min:'6 min',
  get:'What you get', others:'See the other two', flip:'Tap to see more', flipH:'Hover to see more', ft:'{brand} · Dare to discover yourself.'
 }};
 
@@ -661,9 +671,8 @@ function stage(key){
    ========================================================= */
 var $=function(id){return document.getElementById(id);};
 var H1='<h1 id="h1"><span class="l1" data-i="h1a"></span><span class="l2"><span data-i="h1b"></span><span class="dot" id="dot" aria-hidden="true">.</span></span></h1>';
-var GO='<a class="go" id="heroBtn" href="#tests"><span data-i="cta"></span><b aria-hidden="true">↓</b></a>';
 var hero=$('hero');
-  hero.innerHTML='<div class="wrap hgrid"><div class="hcopy">'+H1+'<div class="mid"><p class="sub" data-i="sub"></p>'+GO+'</div></div><div class="pfig" id="heroFig" aria-hidden="true"></div></div>';
+  hero.innerHTML='<div class="wrap hgrid"><div class="hcopy">'+H1+'<div class="mid"><p class="sub" data-i="sub"></p></div></div><div class="pfig" id="heroFig" aria-hidden="true"></div></div>';
 
 /* choice row */
 (function(){var h='';
@@ -689,7 +698,7 @@ var hero=$('hero');
   var fin=$('fin'),h='';
   function btn(key,extra){var T=TESTS[key];return '<span class="btn'+(extra||'')+'"><span data-i="'+T.k+'_cta"></span>'+ARROW+'</span>';}
   var CLK='<svg class="clk" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.6V8l2.3 1.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
-  function dur(k,tag){tag=tag||'span';return '<'+tag+' class="fi-dur">'+CLK+'<span data-i="'+k+'_dur"></span></'+tag+'>';}
+  function dur(k,tag,key){tag=tag||'span';return '<'+tag+' class="fi-dur">'+CLK+'<span data-i="'+k+(key||'_dur')+'"></span></'+tag+'>';}
   function pts(k){return '<ul class="pts"><li data-i="'+k+'_b1"></li><li data-i="'+k+'_b2"></li></ul>';}
   function abtn(key){var T=TESTS[key];return '<a class="btn" href="'+T.href+'" data-test="'+T.test+'"><span data-i="'+T.k+'_cta"></span>'+ARROW+'</a>';}
   if(FIN==='1'){
@@ -697,12 +706,12 @@ var hero=$('hero');
     KEYS.forEach(function(key){var T=TESTS[key],k=T.k;
       h+='<a class="ficha t-'+key+'" href="'+T.href+'" data-test="'+T.test+'" data-k="'+key+'"><span class="fi-in">'+
         '<span class="fi-f fi-front fc-'+key+'"><span class="fi-logo">'+logo(key,LIGHT[key])+'</span><b class="fi-n" data-i="'+k+'_n"></b>'+
-          '<span class="fi-q" data-i="'+k+'_t"></span><small class="fi-hint" data-i="'+(HOVER?'flipH':'flip')+'"></small></span>'+
+          '<span class="fi-q" data-i="'+k+'_t"></span><small class="fi-hint" data-i="'+(HOVER?'flipH':'flip')+'"></small>'+dur(k,'span','_min')+'<span class="fi-go">'+ARROW+'</span></span>'+
         '<span class="fi-f fi-back fc-'+key+'"><span class="fb-top"><span class="fb-logo">'+logo(key,LIGHT[key])+'</span><b class="fi-bh" data-i="'+k+'_bh"></b></span>'+
           '<span class="fb-list"><span class="fb-pt" data-i="'+k+'_b1"></span><span class="fb-pt" data-i="'+k+'_b2"></span></span>'+
           '<span class="fb-end">'+btn(key,' fi-btn')+dur(k)+'</span></span>'+
       '</span></a>';});
-    h+='</div><div class="dots" id="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>';
+    h+='</div>';
   }else if(FIN==='2'){
     h='<h2 id="e-h" class="fin-h rv" data-i="e_t"></h2><div class="qx"><div class="qrows" id="qrows">';
     KEYS.forEach(function(key,i){var T=TESTS[key],k=T.k;
@@ -730,20 +739,15 @@ var hero=$('hero');
 
   /* --- behaviour --- */
   if(FIN==='1'){
-    var fi=[].slice.call(fin.querySelectorAll('.ficha')),dots=[].slice.call(fin.querySelectorAll('#dots i')),sc=$('fichas');
+    var fi=[].slice.call(fin.querySelectorAll('.ficha'));
     fi.forEach(function(a){a.addEventListener('click',function(e){
-      if(HOVER||e.metaKey||e.ctrlKey)return;            /* desktop: hover shows the back, click opens */
-      if(a.classList.contains('open')&&!(e.target.closest&&e.target.closest('.fi-btn'))){e.preventDefault();a.classList.remove('open');return;}
-      if(!a.classList.contains('open')){e.preventDefault();fi.forEach(function(o){o.classList.toggle('open',o===a);});
-        a.scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest',inline:'center'});}
+      /* phone: a plain link, no turning. Mouse: hover shows the back, click opens. Only a wide touch screen turns on tap. */
+      if(HOVER||NARROW.matches||e.metaKey||e.ctrlKey)return;
+      if(e.target.closest&&e.target.closest('.fi-btn')&&a.classList.contains('open'))return;
+      e.preventDefault();
+      var was=a.classList.contains('open');
+      fi.forEach(function(o){o.classList.toggle('open',o===a&&!was);});
     });});
-    var dt=false;
-    sc.addEventListener('scroll',function(){if(dt)return;dt=true;requestAnimationFrame(function(){dt=false;
-      var c=sc.getBoundingClientRect(),mid=c.left+c.width/2,best=0,bd=1e9;
-      fi.forEach(function(a,i){var r=a.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-mid);if(d<bd){bd=d;best=i;}});
-      dots.forEach(function(d,i){d.classList.toggle('on',i===best);});
-      fi.forEach(function(a,i){if(i!==best)a.classList.remove('open');});
-    });},{passive:true});
   }else if(FIN==='2'){
     var rowsQ=[].slice.call(fin.querySelectorAll('.qrow')),cards=[].slice.call(fin.querySelectorAll('.qcard'));
     function openRow(r){rowsQ.forEach(function(o){var on=o===r;o.classList.toggle('on',on);o.querySelector('.qhead').setAttribute('aria-expanded',String(on));});
@@ -963,28 +967,55 @@ function mixc(a,b,t){var x=hex(a),y=hex(b);return 'rgb('+Math.round(lerp(x[0],y[
   function inPerson(f,k){var p=PERSON[k];return{x:f.cx+(p.x-200)*f.k,y:f.cy+(p.y-256)*f.k,s:p.s*f.k};}
   function heartbeat(t){var x=(t%1100)/1100;return Math.exp(-Math.pow((x-.08)/.05,2))+.6*Math.exp(-Math.pow((x-.3)/.05,2));}
 
-  /* ---------- optional trail between the logos (document coordinates) ---------- */
-  var RS=[];
+  /* ---------- one-column screens: the thread is part of the page (document coordinates), so it scrolls with it.
+     It leaves each emblem by its left side, goes down the margin and enters the next emblem from above. ---------- */
+  var RS=[],HILO=false,TIP=null;
   function relayout(){
     fitAll();
-    var mr=main.getBoundingClientRect(),W=main.clientWidth,Hh=main.scrollHeight;
+    HILO=NARROW.matches;
+    var mr=main.getBoundingClientRect(),W=main.clientWidth,Hh=main.offsetHeight;
     thread.setAttribute('width',W);thread.setAttribute('height',Hh);thread.setAttribute('viewBox','0 0 '+W+' '+Hh);
-    var tg=$('trails');tg.innerHTML='';RS=[];
+    var tg=$('trails'),old=RS;tg.innerHTML='';RS=[];TIP=null;
     if(HILO){
-      function c(el){var r=el.getBoundingClientRect();return[r.left-mr.left+r.width/2,r.top-mr.top+r.height/2];}
-      var pts=[c(slotArt.atlas)];
-      ORDER.forEach(function(k){pts.push(c(EMB[k]));});
-      for(var i=0;i<3;i++){
-        var A=pts[i],B=pts[i+1],dy=B[1]-A[1],d='M'+f1(A[0])+' '+f1(A[1])+'C'+f1(A[0])+' '+f1(A[1]+dy*.5)+' '+f1(B[0])+' '+f1(B[1]-dy*.5)+' '+f1(B[0])+' '+f1(B[1]);
-        var gg=document.createElementNS(NS,'g');gg.innerHTML='<path class="rhalo" fill="none" stroke-linecap="round" pathLength="1" d="'+d+'"/><path class="rastro" fill="none" stroke-linecap="round" pathLength="1" d="'+d+'"/>';
-        tg.appendChild(gg);RS.push(gg);
+      var B=ORDER.map(function(k){var r=EMB[k].getBoundingClientRect();return{x:r.left-mr.left,t:r.top-mr.top,w:r.width,h:r.height};});
+      for(var i=0;i<2;i++){
+        var a=B[i],b=B[i+1],g=Math.max(5,a.x-11),y0=a.t+a.h/2,y1=b.t-b.h*.07,bx=b.x+b.w/2;
+        var d='M'+f1(a.x-a.w*.05)+' '+f1(y0)+'C'+f1(g)+' '+f1(y0)+' '+f1(g)+' '+f1(y0+14)+' '+f1(g)+' '+f1(y0+44)+
+          'V'+f1(y1-74)+'C'+f1(g)+' '+f1(y1-26)+' '+f1(bx)+' '+f1(y1-56)+' '+f1(bx)+' '+f1(y1);
+        var gg=document.createElementNS(NS,'g');gg.innerHTML='<path class="rhalo" d="'+d+'"/><path class="rastro" d="'+d+'"/>';
+        tg.appendChild(gg);
+        var r={ps:gg.querySelectorAll('path'),y0:y0,y1:y1,cur:old[i]?old[i].cur:0,landed:!!(old[i]&&old[i].landed)};
+        r.len=r.ps[1].getTotalLength();RS.push(r);drawTrail(r);
       }
+      TIP=document.createElementNS(NS,'g');TIP.innerHTML='<circle r="9" fill="#ff9b7a" opacity=".5"/><circle r="2.4" fill="#fff"/>';TIP.style.display='none';
+      tg.appendChild(TIP);
     }
     kick();
   }
+  function drawTrail(r){
+    var n=r.cur*r.len;
+    [].forEach.call(r.ps,function(p){p.style.strokeDasharray=n.toFixed(1)+' '+(r.len+20).toFixed(1);p.style.opacity=n>1?'':'0';});
+  }
+  /* the tip follows a line at 62% of the screen; once it lands it stays, until you go back above that stretch */
+  function trails(){
+    var line=vh*.62-main.getBoundingClientRect().top,busy=false,tip=null;
+    RS.forEach(function(r){
+      var p=RM?1:clamp((line-r.y0)/(r.y1-r.y0));
+      if(p<=0)r.landed=false;
+      var goal=r.landed?1:p,gap=goal-r.cur;
+      if(gap){r.cur=RM||Math.abs(gap)<.012?goal:r.cur+gap*.2+(gap>0?.008:-.008);drawTrail(r);if(r.cur!==goal)busy=true;}
+      if(r.cur>=1)r.landed=true;
+      else if(r.cur>.002)tip=r;
+    });
+    if(TIP){
+      if(tip){var q=tip.ps[1].getPointAtLength(tip.len*tip.cur);TIP.setAttribute('transform','translate('+f1(q.x)+' '+f1(q.y)+')');}
+      TIP.style.display=tip&&!RM?'':'none';
+    }
+    return busy;
+  }
 
-  var vw=0,vh=0,lastY=window.scrollY,vel=0,px=.5,t0=null,running=false,queued=false,holder=null;
-  function size(){var r=svg.getBoundingClientRect();vw=r.width||window.innerWidth||1;vh=r.height||window.innerHeight||1;svg.setAttribute('viewBox','0 0 '+vw.toFixed(0)+' '+vh.toFixed(0));}
+  var vw=0,vh=0,lastY=window.scrollY,vel=0,px=.5,t0=null,running=false,queued=false;
+  function size(){var r=svg.getBoundingClientRect();vw=r.width||window.innerWidth||1;vh=r.height||window.innerHeight||1;}  /* no viewBox: 1 unit = 1 px, also while the address bar folds */
   size();
   window.addEventListener('pointermove',function(e){if(e.pointerType==='mouse'){px=e.clientX/(window.innerWidth||1);kick();}},{passive:true});
   function setDraw(p,m){
@@ -999,10 +1030,7 @@ function mixc(a,b,t){var x=hex(a),y=hex(b);return 'rgb('+Math.round(lerp(x[0],y[
     var i;for(i=0;i<p.hl.length;i++)p.hl[i].setAttribute('transform','translate('+(-s).toFixed(2)+' 0)');
     for(i=0;i<p.hr.length;i++)p.hr[i].setAttribute('transform','translate('+s.toFixed(2)+' 0)');
   }
-  function setHolder(k){
-    if(k===holder)return;holder=k;
-    ORDER.forEach(function(o){EMB[o].classList.toggle('hold',o===k);});
-  }
+  function setHold(on){ORDER.forEach(function(k){EMB[k].classList.toggle('hold',!!on[k]);});}
   function tf(x,y,s,r){return 'translate('+x.toFixed(2)+' '+y.toFixed(2)+') rotate('+r.toFixed(2)+') scale('+s.toFixed(4)+') translate(-50 -50)';}
 
   /* one travel step: from logo `a` (frame S) to logo `b` (frame T), progress p in 0..1 */
@@ -1055,8 +1083,8 @@ function mixc(a,b,t){var x=hex(a),y=hex(b);return 'rgb('+Math.round(lerp(x[0],y[
     /* row -> the brain leaves its circle for the Solvian emblem, then test -> test */
     var p0=RM?0:ease(Math.max((vh*.45-sr.top)/(vh*.42),(vh*.95-E.atlas.cy)/(vh*.42)));
     if(ghostB)ghostB.style.opacity=(.38*ease((p0-.12)/.5)).toFixed(3);
-    var p1=RM?0:ease((vh-E.querencia.cy)/(vh*.55));
-    var p2=RM?0:ease((vh-E.cmv.cy)/(vh*.55));
+    var p1=RM||HILO?0:ease((vh-E.querencia.cy)/(vh*.55));
+    var p2=RM||HILO?0:ease((vh-E.cmv.cy)/(vh*.55));
     var fh=frame(heroFig),sf={};
     K.forEach(function(k){sf[k]=frame(slotArt[k]);});
     h1.style.setProperty('--mis',mis.toFixed(2));
@@ -1085,18 +1113,18 @@ function mixc(a,b,t){var x=hex(a),y=hex(b);return 'rgb('+Math.round(lerp(x[0],y[
       setDraw(p,k==='querencia'?0:mBase);
     });
     /* who holds the logo right now */
-    var hold=null;
-    if(!RM){
-      if(p2>=1)hold='cmv';
-      else if(p2>0){hold=null;travel('querencia','cmv',E.querencia,E.cmv,p2,2);}
-      else if(p1>=1)hold='querencia';
-      else if(p1>0){hold=null;travel('atlas','querencia',E.atlas,E.querencia,p1,1);}
-      else if(p0>=1)hold='atlas';
+    var hold={},drawing=HILO&&trails();
+    if(HILO&&!RM){hold.atlas=p0>=1;hold.querencia=RS[0].landed;hold.cmv=RS[1].landed;}
+    else if(!RM){
+      if(p2>=1)hold.cmv=true;
+      else if(p2>0)travel('querencia','cmv',E.querencia,E.cmv,p2,2);
+      else if(p1>=1)hold.querencia=true;
+      else if(p1>0)travel('atlas','querencia',E.atlas,E.querencia,p1,1);
+      else if(p0>=1)hold.atlas=true;
     }
     if(RM||!(p1>0&&p1<1)&&!(p2>0&&p2<1)){MG.style.display='none';HG.style.display='none';hStage=-1;}
-    setHolder(hold);
-    if(HILO)[p0,p1,p2].forEach(function(v,i){if(RS[i])dash(RS[i],0,RM?1:v);});
-    if(!RM&&running&&(!introDone||heroOn||Math.abs(vel)>.3))requestAnimationFrame(render);
+    setHold(hold);
+    if(!RM&&running&&(!introDone||heroOn||drawing||Math.abs(vel)>.3))requestAnimationFrame(render);
     else running=false;
   }
   function kick(){
@@ -1119,8 +1147,9 @@ window.addEventListener('scroll',function(){
   requestAnimationFrame(function(){tick=false;watchActive();});
 },{passive:true});
 function layout(){window.__layout();watchActive();}
-var rt=0;
-window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(layout,150);});
+var rt=0,lastW=window.innerWidth;
+/* the address bar folding only changes the height: nothing to lay out again */
+window.addEventListener('resize',function(){if(window.innerWidth===lastW)return;lastW=window.innerWidth;clearTimeout(rt);rt=setTimeout(layout,150);});
 layout();
 window.addEventListener('load',layout);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
