@@ -82,15 +82,6 @@ html[data-bg=ciruela] .top.solid{background:rgba(20,16,25,.8)}
 .lang button{font:600 .82rem/1 var(--sans);letter-spacing:.1em;color:var(--mu);background:none;border:0;min-width:44px;min-height:40px;border-radius:999px;cursor:pointer}
 .lang button[aria-pressed=true]{color:var(--bg);background:var(--tx)}
 
-/* ---------- red thread (document coordinates inside main) ---------- */
-.thread{position:absolute;left:0;top:0;z-index:1;pointer-events:none;overflow:visible}
-.thread path{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.thread .line{stroke:url(#tg);stroke-width:2.2}
-.thread .halo{stroke:url(#tg);stroke-width:9;opacity:.16}
-.thread .solid{stroke:var(--thread)}
-.thread .needle{fill:url(#ng)}
-.thread .needle-core{fill:#fff}
-
 /* ---------- shared hero bits ---------- */
 .hero{position:relative;overflow:hidden;padding:1rem 0 2.5rem}
 .hero .wrap{position:relative;z-index:2}
@@ -287,7 +278,6 @@ noscript p{padding:40px 20px;text-align:center}
 }
 @media (prefers-reduced-motion:reduce){
   .card,.tint,.mk>svg,.mkt>span{transition:none}
-  .thread .needle,.thread .needle-core{display:none}
 }
 /* ---------- the emblem of each test: one logo that goes from test to test ---------- */
 .sc .emb{position:relative;display:block;width:clamp(112px,30vw,168px);aspect-ratio:1;margin-bottom:1.1rem}
@@ -296,8 +286,6 @@ noscript p{padding:40px 20px;text-align:center}
 .sc .emb::after{content:"";position:absolute;inset:4%;border-radius:50%;border:2px solid var(--c);opacity:0;pointer-events:none}
 .sc .emb.hold svg{visibility:visible}
 .sc .tname{margin-top:0}
-.thread .rastro{stroke:var(--thread);stroke-width:2.4}
-.thread .rhalo{stroke:var(--thread);stroke-width:10;opacity:.15}
 @media (prefers-reduced-motion:no-preference){
   .sc .emb.hold svg{animation:beat .75s cubic-bezier(.3,1.6,.4,1)}
   .sc .emb.hold::after{animation:wave 1.15s ease-out}
@@ -307,6 +295,18 @@ noscript p{padding:40px 20px;text-align:center}
   @keyframes nudge{0%{transform:translateX(-8px);opacity:.4}100%{transform:none;opacity:1}}
   .ori-card.show .ori-cardlink{animation:arrive 1.3s cubic-bezier(.2,.8,.2,1) both}
   .ori-card.show .ori-txt{animation:rise .8s .25s cubic-bezier(.2,.8,.2,1) both}
+}
+/* phone and tablet: a red thread sews the outline of each logo when you reach its test, then the logo fills in and beats */
+.sc .emb .thr{position:absolute;inset:0;display:none;overflow:visible;fill:none;stroke:var(--thread);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:979.98px) and (prefers-reduced-motion:no-preference){
+  .sc .emb.hold .thr{display:block;animation:thrOut .35s .85s ease-out both}
+  .sc .emb.hold .thr path{stroke-dasharray:1 2;animation:sew .8s cubic-bezier(.45,0,.3,1) both}
+  .sc .emb.hold svg:not(.thr){animation:ink .3s .7s ease-out both,beat .75s .8s cubic-bezier(.3,1.6,.4,1)}
+  .sc .emb.hold::after{animation-delay:.8s}
+  .paused .emb,.paused .emb *{animation-play-state:running!important}  /* the logo comes in before the rest of its section */
+  @keyframes sew{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+  @keyframes ink{from{opacity:0}to{opacity:1}}
+  @keyframes thrOut{from{opacity:1}to{opacity:0}}
 }
 @media (prefers-reduced-motion:reduce){.sc .emb svg{visibility:visible}}
 
@@ -461,7 +461,6 @@ footer a{display:inline-block;padding:14px;color:inherit;text-decoration:underli
 </header>
 
 <main id="top">
-  <svg class="thread" id="thread" aria-hidden="true" focusable="false" width="0" height="0"><g id="trails"></g></svg>
 
   <section class="hero hero-persona" id="hero" aria-labelledby="h1"></section>
 
@@ -609,6 +608,11 @@ function logo(k,c,size,l){
 }
 /* what the thread sews for each logo (querencia: cup first, then the heart) */
 var OUTLINE={atlas:[{d:BRAIN}],querencia:[{d:CUP},{d:HEART,tf:'translate(17 5) scale(.66)'}],cmv:CMV[CFG.l].outline};
+/* phone: the same outlines, sewn in place (Idenis: its two faces) */
+function sewn(k){
+  var o=k==='cmv'?[{d:V2L},{d:V2L,tf:MIR}]:OUTLINE[k];
+  return '<svg class="thr" viewBox="0 0 100 100" aria-hidden="true" focusable="false">'+o.map(function(q){return '<path d="'+q.d+'"'+(q.tf?' transform="'+q.tf+'"':'')+' pathLength="1"/>';}).join('')+'</svg>';
+}
 var GLOBE='<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="12"/><ellipse cx="16" cy="16" rx="5" ry="12"/><path d="M4 16h24"/></svg>';
 var ARROW='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>';
 
@@ -687,7 +691,7 @@ var hero=$('hero');
     var open='<section class="test s'+CFG.t+' t-'+key+side+'" id="t-'+key+'" data-k="'+key+'" aria-labelledby="h-'+key+'">';
     var btn='<span class="btn rv" style="--rd:3"><span data-i="'+k+'_cta"></span>'+ARROW+'</span>';
       h+=open+'<div class="wrap grid"><div class="copy">'+
-       '<div class="emb" data-k="'+key+'">'+logo(key,DARK[key])+'</div><span class="tname" data-i="'+k+'_n"></span>'+
+       '<div class="emb" data-k="'+key+'">'+logo(key,DARK[key])+sewn(key)+'</div><span class="tname" data-i="'+k+'_n"></span>'+
        '<a class="tlink" href="'+T.href+'" data-test="'+T.test+'"><h2 class="rv" style="--rd:1" id="h-'+key+'" data-i="'+k+'_t"></h2>'+btn+'</a></div>'+stage(key)+'</div></section>';
   });
   $('list').innerHTML=h;})();
@@ -960,59 +964,16 @@ function mixc(a,b,t){var x=hex(a),y=hex(b);return 'rgb('+Math.round(lerp(x[0],y[
   function dash(g,a,b){[].forEach.call(g.querySelectorAll('path'),function(p){var v=Math.max(0,b-a);p.style.strokeDasharray=v.toFixed(4)+' 3';p.style.strokeDashoffset=(-a).toFixed(4);p.style.opacity=v>.002?1:0;});}
 
   /* ---------- page elements ---------- */
-  var ghostB=document.querySelector('.slot-art .ghostb'),main=$('top'),h1=$('h1'),heroFig=$('heroFig'),slotRow=$('slots'),slotArt={},EMB={},thread=$('thread');
+  var ghostB=document.querySelector('.slot-art .ghostb'),main=$('top'),h1=$('h1'),heroFig=$('heroFig'),slotRow=$('slots'),slotArt={},EMB={};
   [].forEach.call(document.querySelectorAll('.slot-art'),function(n){slotArt[n.getAttribute('data-k')]=n;});
   [].forEach.call(document.querySelectorAll('.emb'),function(n){EMB[n.getAttribute('data-k')]=n;});
   function frame(el){var r=el.getBoundingClientRect();return{cx:r.left+r.width/2,cy:r.top+r.height/2,w:r.width,k:Math.min(r.height/392,r.width/236)};}
   function inPerson(f,k){var p=PERSON[k];return{x:f.cx+(p.x-200)*f.k,y:f.cy+(p.y-256)*f.k,s:p.s*f.k};}
   function heartbeat(t){var x=(t%1100)/1100;return Math.exp(-Math.pow((x-.08)/.05,2))+.6*Math.exp(-Math.pow((x-.3)/.05,2));}
 
-  /* ---------- one-column screens: the thread is part of the page (document coordinates), so it scrolls with it.
-     It leaves each emblem by its left side, goes down the margin and enters the next emblem from above. ---------- */
-  var RS=[],HILO=false,TIP=null;
-  function relayout(){
-    fitAll();
-    HILO=NARROW.matches;
-    var mr=main.getBoundingClientRect(),W=main.clientWidth,Hh=main.offsetHeight;
-    thread.setAttribute('width',W);thread.setAttribute('height',Hh);thread.setAttribute('viewBox','0 0 '+W+' '+Hh);
-    var tg=$('trails'),old=RS;tg.innerHTML='';RS=[];TIP=null;
-    if(HILO){
-      var B=ORDER.map(function(k){var r=EMB[k].getBoundingClientRect();return{x:r.left-mr.left,t:r.top-mr.top,w:r.width,h:r.height};});
-      for(var i=0;i<2;i++){
-        var a=B[i],b=B[i+1],g=Math.max(5,a.x-11),y0=a.t+a.h/2,y1=b.t-b.h*.07,bx=b.x+b.w/2;
-        var d='M'+f1(a.x-a.w*.05)+' '+f1(y0)+'C'+f1(g)+' '+f1(y0)+' '+f1(g)+' '+f1(y0+14)+' '+f1(g)+' '+f1(y0+44)+
-          'V'+f1(y1-74)+'C'+f1(g)+' '+f1(y1-26)+' '+f1(bx)+' '+f1(y1-56)+' '+f1(bx)+' '+f1(y1);
-        var gg=document.createElementNS(NS,'g');gg.innerHTML='<path class="rhalo" d="'+d+'"/><path class="rastro" d="'+d+'"/>';
-        tg.appendChild(gg);
-        var r={ps:gg.querySelectorAll('path'),y0:y0,y1:y1,cur:old[i]?old[i].cur:0,landed:!!(old[i]&&old[i].landed)};
-        r.len=r.ps[1].getTotalLength();RS.push(r);drawTrail(r);
-      }
-      TIP=document.createElementNS(NS,'g');TIP.innerHTML='<circle r="9" fill="#ff9b7a" opacity=".5"/><circle r="2.4" fill="#fff"/>';TIP.style.display='none';
-      tg.appendChild(TIP);
-    }
-    kick();
-  }
-  function drawTrail(r){
-    var n=r.cur*r.len;
-    [].forEach.call(r.ps,function(p){p.style.strokeDasharray=n.toFixed(1)+' '+(r.len+20).toFixed(1);p.style.opacity=n>1?'':'0';});
-  }
-  /* the tip follows a line at 62% of the screen; once it lands it stays, until you go back above that stretch */
-  function trails(){
-    var line=vh*.62-main.getBoundingClientRect().top,busy=false,tip=null;
-    RS.forEach(function(r){
-      var p=RM?1:clamp((line-r.y0)/(r.y1-r.y0));
-      if(p<=0)r.landed=false;
-      var goal=r.landed?1:p,gap=goal-r.cur;
-      if(gap){r.cur=RM||Math.abs(gap)<.012?goal:r.cur+gap*.2+(gap>0?.008:-.008);drawTrail(r);if(r.cur!==goal)busy=true;}
-      if(r.cur>=1)r.landed=true;
-      else if(r.cur>.002)tip=r;
-    });
-    if(TIP){
-      if(tip){var q=tip.ps[1].getPointAtLength(tip.len*tip.cur);TIP.setAttribute('transform','translate('+f1(q.x)+' '+f1(q.y)+')');}
-      TIP.style.display=tip&&!RM?'':'none';
-    }
-    return busy;
-  }
+  /* one-column screens: nothing travels between tests, each logo is sewn in its place */
+  var SEW=false,sewnOn={};
+  function relayout(){fitAll();SEW=NARROW.matches;kick();}
 
   var vw=0,vh=0,lastY=window.scrollY,vel=0,px=.5,t0=null,running=false,queued=false;
   function size(){var r=svg.getBoundingClientRect();vw=r.width||window.innerWidth||1;vh=r.height||window.innerHeight||1;}  /* no viewBox: 1 unit = 1 px, also while the address bar folds */
@@ -1081,10 +1042,10 @@ function mixc(a,b,t){var x=hex(a),y=hex(b);return 'rgb('+Math.round(lerp(x[0],y[
     var mBase=ease((s1-.25)/.6);
     var E={};ORDER.forEach(function(k){E[k]=frame(EMB[k]);});
     /* row -> the brain leaves its circle for the Solvian emblem, then test -> test */
-    var p0=RM?0:ease(Math.max((vh*.45-sr.top)/(vh*.42),(vh*.95-E.atlas.cy)/(vh*.42)));
+    var p0=RM||SEW?0:ease(Math.max((vh*.45-sr.top)/(vh*.42),(vh*.95-E.atlas.cy)/(vh*.42)));
     if(ghostB)ghostB.style.opacity=(.38*ease((p0-.12)/.5)).toFixed(3);
-    var p1=RM||HILO?0:ease((vh-E.querencia.cy)/(vh*.55));
-    var p2=RM||HILO?0:ease((vh-E.cmv.cy)/(vh*.55));
+    var p1=RM||SEW?0:ease((vh-E.querencia.cy)/(vh*.55));
+    var p2=RM||SEW?0:ease((vh-E.cmv.cy)/(vh*.55));
     var fh=frame(heroFig),sf={};
     K.forEach(function(k){sf[k]=frame(slotArt[k]);});
     h1.style.setProperty('--mis',mis.toFixed(2));
@@ -1113,8 +1074,12 @@ function mixc(a,b,t){var x=hex(a),y=hex(b);return 'rgb('+Math.round(lerp(x[0],y[
       setDraw(p,k==='querencia'?0:mBase);
     });
     /* who holds the logo right now */
-    var hold={},drawing=HILO&&trails();
-    if(HILO&&!RM){hold.atlas=p0>=1;hold.querencia=RS[0].landed;hold.cmv=RS[1].landed;}
+    var hold={};
+    if(SEW&&!RM){
+      /* sewn once it is well inside the screen; it stays until you go back above it */
+      ORDER.forEach(function(k){if(E[k].cy<vh*.74)sewnOn[k]=true;else if(E[k].cy>vh*1.1)sewnOn[k]=false;});
+      hold=sewnOn;
+    }
     else if(!RM){
       if(p2>=1)hold.cmv=true;
       else if(p2>0)travel('querencia','cmv',E.querencia,E.cmv,p2,2);
@@ -1124,7 +1089,7 @@ function mixc(a,b,t){var x=hex(a),y=hex(b);return 'rgb('+Math.round(lerp(x[0],y[
     }
     if(RM||!(p1>0&&p1<1)&&!(p2>0&&p2<1)){MG.style.display='none';HG.style.display='none';hStage=-1;}
     setHold(hold);
-    if(!RM&&running&&(!introDone||heroOn||drawing||Math.abs(vel)>.3))requestAnimationFrame(render);
+    if(!RM&&running&&(!introDone||heroOn||Math.abs(vel)>.3))requestAnimationFrame(render);
     else running=false;
   }
   function kick(){
